@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+*.o
+*.obj
+*.so
+*.dll
+*.dylib
+*.exe
+*.a
+build/
+dist/
+.lake/
+.DS_Store
+Thumbs.db

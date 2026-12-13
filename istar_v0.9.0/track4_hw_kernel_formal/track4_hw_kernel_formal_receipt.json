@@ -1,0 +1,238 @@
+{
+  "track": "Track 4 - Hardware RTL Constant-Time Synthesis, Linux 6.x eBPF/LSM + seccomp-bpf Fusion, and Lean 4 Formal Spine",
+  "version": "I* Sub-OS v0.9",
+  "workspace": "/tmp/istar_v09_track4",
+  "canonical_group": {
+    "name": "I* < SU(2) over (1/4)Z[sqrt(5)]^4",
+    "order": 120,
+    "trap_states": [
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127
+    ],
+    "center_indices": [
+      0,
+      1
+    ],
+    "associativity_verified_triples": 2097152,
+    "cayley_128x128_raw_sha256": "1e809461399fd5b9ba00c567a66e0e05685a8924019410c7c739434637bed0d1"
+  },
+  "rtl_simulation": {
+    "simulator": "iverilog 11.0 + vvp",
+    "exhaustive_single_lane_vectors": 16384,
+    "exhaustive_single_lane_mismatches": 0,
+    "randomized_8lane_sequences": 1000,
+    "randomized_8lane_steps_per_sequence": 8,
+    "randomized_8lane_lane_evaluations": 64000,
+    "randomized_8lane_mismatches": 0,
+    "traps_injected": 7990,
+    "sticky_trap_checks": 22091,
+    "axi4_lite_checks": 3,
+    "axi4_lite_mismatches": 0,
+    "status": "PASS"
+  },
+  "yosys_synthesis": {
+    "tool": "Yosys 0.23 (git sha1 7ce5011c24b)",
+    "ecp5": {
+      "istar_ct_lane": {
+        "total_cells": 16,
+        "cells": {
+          "CCU2C": 3,
+          "DP16KD": 7,
+          "LUT4": 4,
+          "PFUMX": 1,
+          "TRELLIS_FF": 1
+        }
+      },
+      "istar_ct_alu": {
+        "total_cells": 541,
+        "cells": {
+          "CCU2C": 24,
+          "DP16KD": 28,
+          "L6MUX21": 7,
+          "LUT4": 355,
+          "PFUMX": 60,
+          "TRELLIS_FF": 67
+        }
+      },
+      "istar_axi_wrapper": {
+        "total_cells": 1836,
+        "cells": {
+          "CCU2C": 24,
+          "DP16KD": 28,
+          "L6MUX21": 101,
+          "LUT4": 1125,
+          "PFUMX": 257,
+          "TRELLIS_FF": 301
+        }
+      }
+    },
+    "xilinx_xc7": {
+      "istar_ct_lane": {
+        "total_cells": 37,
+        "cells": {
+          "BUFG": 1,
+          "FDCE": 1,
+          "IBUF": 17,
+          "INV": 1,
+          "LUT4": 1,
+          "OBUF": 9,
+          "RAMB18E1": 7
+        }
+      },
+      "istar_ct_alu": {
+        "total_cells": 668,
+        "cells": {
+          "BUFG": 1,
+          "FDCE": 67,
+          "IBUF": 148,
+          "INV": 67,
+          "LUT2": 50,
+          "LUT3": 16,
+          "LUT4": 31,
+          "LUT5": 97,
+          "LUT6": 14,
+          "MUXF7": 2,
+          "MUXF8": 1,
+          "OBUF": 146,
+          "RAMB18E1": 28
+        }
+      },
+      "istar_axi_wrapper": {
+        "total_cells": 1235,
+        "cells": {
+          "BUFG": 1,
+          "FDCE": 309,
+          "IBUF": 55,
+          "INV": 309,
+          "LUT2": 142,
+          "LUT3": 40,
+          "LUT4": 73,
+          "LUT5": 114,
+          "LUT6": 95,
+          "MUXF7": 23,
+          "MUXF8": 5,
+          "OBUF": 41,
+          "RAMB18E1": 28
+        }
+      }
+    }
+  },
+  "kernel_ebpf_seccomp": {
+    "ebpf_lsm_source": "istar_lsm_v09.bpf.c",
+    "ebpf_lsm_hooks": [
+      "lsm/task_alloc",
+      "lsm/bprm_check_security",
+      "lsm/file_open",
+      "lsm/io_uring_override_creds"
+    ],
+    "ebpf_map_type": "BPF_MAP_TYPE_TASK_STORAGE",
+    "clang_version": "14.0.6",
+    "clang_fsyntax_only": "PASS (0 warnings, 0 errors with -Wall -Wextra -Werror)",
+    "clang_target_bpf_elf": "PASS (25 KiB ELF object istar_lsm_v09.bpf.o with 4 LSM sections, .maps, license)",
+    "kernel_verifier_load_tested": false,
+    "kernel_verifier_note": "bpftool and Linux 6.x BTF/vmlinux.h are not installed in this container; ready for live libbpf/bpftool load on Linux 6.x host",
+    "seccomp_source": "istar_seccomp_v09.c",
+    "gcc_version": "12.2.0",
+    "seccomp_filter_insns": 21,
+    "seccomp_container_permitted": true,
+    "seccomp_live_test": {
+      "status": "PASS",
+      "trap_mask": "0x08",
+      "trapped_lane3_value": 123,
+      "getpid_allowed": true,
+      "ptrace_blocked_eperm": true,
+      "io_uring_setup_blocked_eperm": true
+    }
+  },
+  "lean4_formal_spine": {
+    "file": "IStarCanonical.lean",
+    "zero_sorry": true,
+    "external_dependencies": "none (pure Lean 4 core / Init)",
+    "lean_installed_in_container": false,
+    "status": "READY_FOR_LAKE_BUILD_LEAN_4_36"
+  },
+  "artifacts_sha256": {
+    "gen_istar_canonical.py": {
+      "bytes": 8472,
+      "sha256": "a82216e910c067a994a966f34ae590b02c312d0248abd60db4e584b9df17a6a1"
+    },
+    "istar_cayley_128x128.hex": {
+      "bytes": 49152,
+      "sha256": "16141404ec8304c799f42cfdc973703e7c2f0ce2b4588f8eeee8a4d4155ac7d2"
+    },
+    "istar_cayley_table.h": {
+      "bytes": 83575,
+      "sha256": "cf9696f45183e2ffb858921ebd860620df3e1563732076cc100b047662e5aec9"
+    },
+    "istar_canonical_table.json": {
+      "bytes": 31533,
+      "sha256": "8976ea797d4e2ddc7ae9b552ba022ec476cead058015f171290732b0bf4472f3"
+    },
+    "istar_ct_alu.v": {
+      "bytes": 5569,
+      "sha256": "89f79a1e02ed7ae444907a24b95cf222d8f22878630915419dbaaa62fcaf6616"
+    },
+    "istar_axi_wrapper.v": {
+      "bytes": 9032,
+      "sha256": "1cbc3a8c9e21d175f4fb29df5ad054a7361e3ab56fdeb3ea33381987f97ace80"
+    },
+    "tb_istar_ct_alu.v": {
+      "bytes": 12531,
+      "sha256": "93cd28e4694a4ce055ae6d2f9945b7be63b5adadf2010e8b29a9a5dfbd9475e7"
+    },
+    "sim_istar_ct_alu.vvp": {
+      "bytes": 99748,
+      "sha256": "2bb3b9cf2645ad61197b0973c7ea5196d9e2f27525273b4b9146eb40fca7d2db"
+    },
+    "synth_ecp5_lane.log": {
+      "bytes": 53459,
+      "sha256": "ca0460ef610ba99e4b734a68056b6909bd5a73a818eb7893413f0c2b009778ba"
+    },
+    "synth_xilinx_lane.log": {
+      "bytes": 96052,
+      "sha256": "9dabd9a95f4e8b69ac3d9c1e369deba698e2f8d8c9909361ed14b599a375e99d"
+    },
+    "synth_ecp5_alu.log": {
+      "bytes": 82486,
+      "sha256": "460e0f7c96a897fc97165c1ca03795829ce5349a44ed5759bacdb428bff296d2"
+    },
+    "synth_xilinx_alu.log": {
+      "bytes": 121386,
+      "sha256": "cef313eeb0cfa3eac50a400cf50e132d6d26289d339882227509e8346d9e0dfe"
+    },
+    "synth_ecp5_axi.log": {
+      "bytes": 149488,
+      "sha256": "f11e01cbe9e9e727e13de5fde3565e246c938675ceca1704bebf7b89df36c265"
+    },
+    "synth_xilinx_axi.log": {
+      "bytes": 163713,
+      "sha256": "6513b86c78cd3e5a6a6cfc038a8c2909a7fcc44a1cdd4fb2e8c0d6c6f0ef36b6"
+    },
+    "istar_lsm_v09.bpf.c": {
+      "bytes": 8894,
+      "sha256": "04db18cb8f6b66023abf44ac1f37845a9db1b7f76df16882f4183dc21ad64126"
+    },
+    "istar_lsm_v09.bpf.o": {
+      "bytes": 25128,
+      "sha256": "3f987eeae8368b81e266e16796e068d3a544ee6cd244dfc89502d003f6249282"
+    },
+    "istar_seccomp_v09.c": {
+      "bytes": 6676,
+      "sha256": "af3d182dc7b3d7f81f50ff077845bb8176583f8ef1987be292b5b061c656603d"
+    },
+    "istar_seccomp_v09": {
+      "bytes": 16664,
+      "sha256": "ce45944e10a000e1b4977086a8ef319332f59fc0acbbbfcdc66d94662ec793a7"
+    },
+    "IStarCanonical.lean": {
+      "bytes": 18289,
+      "sha256": "8d1fb7b9283dffa72ed7d03ae62f13ed9992291a72c0f09fca79032021e84201"
+    }
+  }
+}

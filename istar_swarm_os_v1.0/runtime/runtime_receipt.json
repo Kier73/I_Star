@@ -1,0 +1,23 @@
+{
+  "component": "I*-Swarm OS v1.0 Live Multi-Process Runtime + seccomp-bpf Lockdown",
+  "packet_bytes": 64,
+  "hardening_applied": [
+    "Axis-disjoint S_{5,10} non-central generators in (I*)^8",
+    "Native C SipHash-2-4-128 Keyed Holonomy Binding",
+    "Exact LPS a == 1 (mod 4) + 5-adic Bruhat-Tits parent backward-walk",
+    "Live Linux seccomp-bpf kernel lockdown on sticky trap"
+  ],
+  "live_multiprocess_udp_tests": {
+    "honest_4hop_workflow": "PASS",
+    "prompt_injected_order_bypass_triggers_live_seccomp_eperm": "PASS",
+    "confused_deputy_forged_mac_blocked": "PASS",
+    "redteam_negQ_sign_flip_lps_blocked": "PASS"
+  },
+  "hardened_end2end_1core": {
+    "ns_per_tool_call": 47.48,
+    "million_tool_calls_per_sec": 21.06
+  },
+  "sha256": {
+    "istar_swarm_runtime.c": "638781c4d517c32995b03c4ec5ae1880450b6e715620668abefcf2e180e55b88"
+  }
+}

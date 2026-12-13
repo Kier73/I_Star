@@ -1,0 +1,736 @@
+{
+  "contains_float": false,
+  "file_count": 145,
+  "files": [
+    {
+      "bytes": 122,
+      "path": ".gitattributes",
+      "sha256": "2be89f32c6e72799f923ecac3ca7128d11a555ba90a80e72e8190f4dbde1785c"
+    },
+    {
+      "bytes": 655,
+      "path": ".github/workflows/ci.yml",
+      "sha256": "cca246e3e1a8f73bf80f4296511ad58afbbdb82c6546f3df0c2952cc6ace7a2a"
+    },
+    {
+      "bytes": 141,
+      "path": ".gitignore",
+      "sha256": "07dd7eaf54b86019539861aad389f82e74bbbdf0bbbb392e8653bced7e40c0c5"
+    },
+    {
+      "bytes": 1992,
+      "path": "gate2_multilane_fuzz_receipt.json",
+      "sha256": "2192d67a85c4b54204b0288d2fb87c5d1afd03d66063770d07e7f4140f7fab97"
+    },
+    {
+      "bytes": 1141,
+      "path": "gate3_linux_absorption_receipt.json",
+      "sha256": "b6617ce630e12a03054b12b9378ec1dec127ce015cf5bd6ac87b64cc8c1065b5"
+    },
+    {
+      "bytes": 1871114,
+      "path": "I_ Sub-OS & KR-HQM v0.9.0 Engineering Execution Report.docx",
+      "sha256": "b0c75a597af89d3a012bd2d24f37c426a5aeb7a296c2097b27366f90f8e8f37a"
+    },
+    {
+      "bytes": 1019058,
+      "path": "I_-Mesh v1.0_ Non-Abelian Holonomic Consensus, Distributed Causality & Red-Team Specification.docx",
+      "sha256": "399c095871f2e9d4fe8dcf701814df4e876d889a1ba426c55d165ecb66a05755"
+    },
+    {
+      "bytes": 1018560,
+      "path": "I_-Swarm OS v1.0_ Full-Stack Holonomic Multi-Agent Execution Fabric (Neural Latent Space to Kernel seccomp-bpf).docx",
+      "sha256": "d14c30034e0fbc0904b59314fb77ecbfe7f6549d70ac56f11dc52c39cb0b3acb"
+    },
+    {
+      "bytes": 812,
+      "path": "istar-subos/.github/workflows/ci.yml",
+      "sha256": "c9ea89d9faa6a064d94f23260142a8005e984679fc8880b634008e0c0c756694"
+    },
+    {
+      "bytes": 4410,
+      "path": "istar-subos/audit_istar.py",
+      "sha256": "154588c360442f8442dff9b4ffb2692aef3d35897a033f09abf80f6d4c56aaff"
+    },
+    {
+      "bytes": 5353,
+      "path": "istar-subos/benchmarks/real_c_corpus_v08.c",
+      "sha256": "f41ccf60a25bcfc9237089ddb38f6a1f46e2fb9c0cc7503a6a143fdb4d1e19c2"
+    },
+    {
+      "bytes": 25627,
+      "path": "istar-subos/benchmarks/run_kr_hqm_v08_suite.py",
+      "sha256": "b7c2e7af1ad8d4dccc9651362ac78f8e5c4f1c375a7b6177ba86470738b4d8a7"
+    },
+    {
+      "bytes": 67936,
+      "path": "istar-subos/c11/istar_alu.c",
+      "sha256": "d3fa51a23c622178c7860624e778a4106cf3c5e83306be6451098a4e0ebf3f53"
+    },
+    {
+      "bytes": 1983,
+      "path": "istar-subos/c11/istar_alu.h",
+      "sha256": "1b7e96e79f7fa88f2a178e228c06052f5af7c185297535bc246b81b6c2040100"
+    },
+    {
+      "bytes": 11121,
+      "path": "istar-subos/c11/istar_lane8.c",
+      "sha256": "fa7cb71cd80f348d0d4c493ab73332476a711818458d2b35749362acdb3ec898"
+    },
+    {
+      "bytes": 4020,
+      "path": "istar-subos/c11/istar_lane8.h",
+      "sha256": "87ca81303b9ebff1c03a60e378c8ba333c70b174f2ad76f2a79e2974bbee6b3e"
+    },
+    {
+      "bytes": 14876,
+      "path": "istar-subos/c11/kr_hqm_hal.h",
+      "sha256": "2fc83d7c3daee1d3958ffaec48289498e2d9e4985509b1b9b9a0992b75f7cdff"
+    },
+    {
+      "bytes": 35178,
+      "path": "istar-subos/c11/kr_hqm_refactored_algos.c",
+      "sha256": "29497cf05b6645f49e8f181d8f554ee2d45e33edfa96ea407e59e4c41881fa5e"
+    },
+    {
+      "bytes": 5766,
+      "path": "istar-subos/docs/ISTAR_SUBOS_VERIFICATION_REPORT_v0.2.md",
+      "sha256": "18f2cff3a4737ee6f26bd7405eccdc301f268e52292c56a810ce7def4cbe2ef3"
+    },
+    {
+      "bytes": 7319,
+      "path": "istar-subos/docs/KR_HQM_v0.8_FRONTIER_REPORT.md",
+      "sha256": "b08cd758d4f8cbb0545f37a948d70855d56ad91988a68963efbfe018fb196f58"
+    },
+    {
+      "bytes": 3754,
+      "path": "istar-subos/linux/ebpf_lsm/istar_lsm.bpf.c",
+      "sha256": "cb6865a3a1b84579c7a45bbb34de06f88eee6317c0288c7ef51b37fb2a6ebe47"
+    },
+    {
+      "bytes": 4085,
+      "path": "istar-subos/linux/libistar_preload.c",
+      "sha256": "b607b419d2b30bae53c23b5f24562bb31139445d3a4b79d67669b1d2dc8d55c5"
+    },
+    {
+      "bytes": 850,
+      "path": "istar-subos/linux/syscall_bench.c",
+      "sha256": "f1d5d18d203c29e98b68486587fe29ca265f2d1dd2534459056e33bcf1a17994"
+    },
+    {
+      "bytes": 823,
+      "path": "istar-subos/linux/unmodified_app.c",
+      "sha256": "d1514c57f2d7fca9a6f8ff0792f86fa5822d5beb20bcf34c34e1117edbe4927e"
+    },
+    {
+      "bytes": 906,
+      "path": "istar-subos/linux/unmodified_exploit.c",
+      "sha256": "14e3bb8ee420957b2e1f3538a057176e48dac042d7cf797874d1d8366f256024"
+    },
+    {
+      "bytes": 1832,
+      "path": "istar-subos/Makefile",
+      "sha256": "2767862a041d295862b771465e6e099ef85aa7fbffa10400307890e7c6f42f7a"
+    },
+    {
+      "bytes": 345,
+      "path": "istar-subos/pyproject.toml",
+      "sha256": "8ed2282028bfce405b6841083225b3b484f4ea243d7eb831681907e66fd85143"
+    },
+    {
+      "bytes": 7990,
+      "path": "istar-subos/python/barrington_v2.py",
+      "sha256": "075ae426479833ee52156bded68deb7ff2198cda4b0627254c285849f1cf28de"
+    },
+    {
+      "bytes": 26613,
+      "path": "istar-subos/python/istar_subos.py",
+      "sha256": "eff382be11f6efc9ff5a0aa96fd656f6b1b87a80658a08e87968823a16607d55"
+    },
+    {
+      "bytes": 82330,
+      "path": "istar-subos/python/kr_hqm_autoblober.py",
+      "sha256": "7026670a29f3a03d52cfd3a4b0d26cfbd3c82d0f8f325c7d037aa611c24a20f9"
+    },
+    {
+      "bytes": 36228,
+      "path": "istar-subos/python/kr_hqm_frontends.py",
+      "sha256": "d5d40b388967ca1e52adc06816bf4bf47ebac7eae65380a26df82e2b4ee0a7cb"
+    },
+    {
+      "bytes": 50246,
+      "path": "istar-subos/python/kr_hqm_v07_universal.py",
+      "sha256": "8367e71bb95af780c8d916714343450e13ae83e8e6184e002a262ea17cceb00b"
+    },
+    {
+      "bytes": 1669,
+      "path": "istar-subos/python/receipt_utils.py",
+      "sha256": "61a682ed4f102bceb1ec1b7f69ba6c9e8783c175ca4ad2d1dc02b3ba267058dd"
+    },
+    {
+      "bytes": 10636,
+      "path": "istar-subos/python/s3_invariants.py",
+      "sha256": "1ae7aec1ba3cbc0fc83c38eb0d496d3ecbf22ab96d3cb91efcba28bff1c3a92d"
+    },
+    {
+      "bytes": 4885,
+      "path": "istar-subos/python/su2_groups.py",
+      "sha256": "5f1b4c16b076a6ebde29361e5123a9fde5d8dd3c27cf36c888e6bd58657580e9"
+    },
+    {
+      "bytes": 1577,
+      "path": "istar-subos/README.md",
+      "sha256": "4fb6795824c53f516b3b9dc803747e1e68d80d2a16318a742f325a79a1ea6455"
+    },
+    {
+      "bytes": 962,
+      "path": "istar-subos/receipts/gate22_barrington_v2_receipt.json",
+      "sha256": "e8654b548e251e5143f952b918344a15c841769134c77559661451bfd3785362"
+    },
+    {
+      "bytes": 1992,
+      "path": "istar-subos/receipts/gate2_multilane_fuzz_receipt.json",
+      "sha256": "2192d67a85c4b54204b0288d2fb87c5d1afd03d66063770d07e7f4140f7fab97"
+    },
+    {
+      "bytes": 1141,
+      "path": "istar-subos/receipts/gate3_linux_absorption_receipt.json",
+      "sha256": "b6617ce630e12a03054b12b9378ec1dec127ce015cf5bd6ac87b64cc8c1065b5"
+    },
+    {
+      "bytes": 5426,
+      "path": "istar-subos/receipts/kr_hqm_v08_receipt.json",
+      "sha256": "2a3e10ebc7a3229dbeee9afb837eea3bd57db6d389eda98340ff7c758fafa447"
+    },
+    {
+      "bytes": 4889,
+      "path": "istar-subos/receipts/real_c_corpus_v08_opt_cert.json",
+      "sha256": "188596f0b183236f551e0bceaf01c7972e2cf8572b6545b3e4549429dd4b8247"
+    },
+    {
+      "bytes": 5525,
+      "path": "istar-subos/rtl/istar_alu_rtl.v",
+      "sha256": "4867b846436b0462b799aaf8d8c78327c0086561fafb93958aaeee27ae6ebde2"
+    },
+    {
+      "bytes": 384,
+      "path": "istar-subos/rtl/istar_inv_rom.mem",
+      "sha256": "8f06a12588269d485ffbaf3e5705d33f98f0adee2e42c5ea442a8171f3cb9a1e"
+    },
+    {
+      "bytes": 49152,
+      "path": "istar-subos/rtl/istar_mul_rom.mem",
+      "sha256": "16141404ec8304c799f42cfdc973703e7c2f0ce2b4588f8eeee8a4d4155ac7d2"
+    },
+    {
+      "bytes": 2218,
+      "path": "istar-subos/rtl/tb_istar_alu.v",
+      "sha256": "b579abdc4220c5a28f4221644dcbc8d588d6b994fc51f04d44ca2abc29049858"
+    },
+    {
+      "bytes": 5513,
+      "path": "istar-subos/rtl/verify_rtl_sim.py",
+      "sha256": "d1792baec3ab00ed3a637d4ad14819161f229714cb7a962d21d38861f2bcd389"
+    },
+    {
+      "bytes": 9014,
+      "path": "istar-subos/spec/istar_spec.py",
+      "sha256": "2be4c113b395eb2a2d362c93909ad674f8121bae6ef8c89899f248daec042101"
+    },
+    {
+      "bytes": 57061,
+      "path": "istar-subos/spec/istar_tables.json",
+      "sha256": "0b0744d38e5614e19418c3725f9e60a67cc1eda07df45578b59eefab6ceb47d7"
+    },
+    {
+      "bytes": 5986,
+      "path": "istar-subos/spec/KR_HQM_AUTOBLOBER_v0.4_REPORT.md",
+      "sha256": "778f0032333670d0868a7a908ef4a309db3d89d2800dc935f0519d318bd21ca4"
+    },
+    {
+      "bytes": 4879,
+      "path": "istar-subos/spec/kr_hqm_autoblober_v04_receipt.json",
+      "sha256": "9f2046112b1876f43ad713cb60dd72eb7bd431cd6fd1cf37fdfcbee1778eca3e"
+    },
+    {
+      "bytes": 7426,
+      "path": "istar-subos/spec/KR_HQM_REALWORLD_v0.5_REPORT.md",
+      "sha256": "57d9ffabda6ec86801327eb3d0e6db89261a728845865712924ea8a5c91f416c"
+    },
+    {
+      "bytes": 3488,
+      "path": "istar-subos/spec/kr_hqm_realworld_v05_receipt.json",
+      "sha256": "c65b90419dd57f809222e4f402163a528cf0a99fb2bd7862c8b956df66bef591"
+    },
+    {
+      "bytes": 7908,
+      "path": "istar-subos/spec/KR_HQM_UNIVERSAL_v0.7_REPORT.md",
+      "sha256": "3a6c111a960be27457f36de155730eb85c283eb17e7dead688155aee24c67f9a"
+    },
+    {
+      "bytes": 5904,
+      "path": "istar-subos/spec/KR_HQM_v0.6_PCLMUL_REPORT.md",
+      "sha256": "902c767853959afe5afbd3f010ceddfe8231077a3e2e944bb82a5edf2fcc8579"
+    },
+    {
+      "bytes": 3978,
+      "path": "istar-subos/spec/kr_hqm_v06_pclmul_receipt.json",
+      "sha256": "39a0660181e019dcdf4c3055fe2eda8b2da91addf9f7ce1b638a35e48387bf59"
+    },
+    {
+      "bytes": 8977,
+      "path": "istar-subos/spec/kr_hqm_v07_universal_receipt.json",
+      "sha256": "77c4bfa7b67939e9deeefb3d57bd43eb7c1c24e36371faa70e44ace045ac2763"
+    },
+    {
+      "bytes": 41448,
+      "path": "istar-subos/src/kr_hqm_v08_frontier.c",
+      "sha256": "0bf08b61b1583de355e986c0848c3c3d5b3ef74872736c612071cbb70d296c27"
+    },
+    {
+      "bytes": 6295,
+      "path": "istar-subos/tests/realworld_idio_baselines.c",
+      "sha256": "7b486bc8a8e869a1a5c5c7cf78fbf9743e3f25d0a8636d1933db7ddbe7150788"
+    },
+    {
+      "bytes": 14051,
+      "path": "istar-subos/tests/run_kr_hqm_v04_suite.py",
+      "sha256": "072bd438f1e104c9dcaf484dac34111ea52d2fb19d29c27e7d623257842c8ded"
+    },
+    {
+      "bytes": 26060,
+      "path": "istar-subos/tests/run_kr_hqm_v05_realworld.py",
+      "sha256": "510ce452074f26e326314589d1835d6cef4d2a612ea1183d6037883003be26b1"
+    },
+    {
+      "bytes": 5442,
+      "path": "istar-subos/tests/run_kr_hqm_v06_torture.py",
+      "sha256": "836215fb4891207ac5aaf14f888bec994634d318929ad4cac3c22d1a9342e33d"
+    },
+    {
+      "bytes": 36224,
+      "path": "istar-subos/tests/run_kr_hqm_v07_universal_suite.py",
+      "sha256": "e55aee1b307bf4532037f5f908eec5e8ef5972496003d98f93b6ce001f947d5d"
+    },
+    {
+      "bytes": 14121,
+      "path": "istar-subos/tests/test_gate23_rv32im_fuzz10m.c",
+      "sha256": "dfe15b20ecc03e49218dd14f23a41de0067934940363a7254928ee874bad7656"
+    },
+    {
+      "bytes": 4055,
+      "path": "istar-subos/tests/test_gate2_lane8_ctx.c",
+      "sha256": "dd1acc67e884affd5275c1e4d29b94dc85dde38f5cf62b091f9a5ac83e0a8f72"
+    },
+    {
+      "bytes": 5141,
+      "path": "istar-subos/tests/test_istar_c11.c",
+      "sha256": "5fe8722afe58a90d959e9133603a3a41b77034565204f2a59dc5d56130b80b32"
+    },
+    {
+      "bytes": 31073,
+      "path": "istar-subos/tools/kr_hqm_gimple_pass.py",
+      "sha256": "596d608351c2e04fc265af91678aa45e92e9ee40cd4b31c089f19b0c01147bcf"
+    },
+    {
+      "bytes": 5235,
+      "path": "istar-subos/tools/kr_hqm_opt.py",
+      "sha256": "9f51233027d493ef4ec74f9f1e939af86143a7c59557d34a17060b401a180ce1"
+    },
+    {
+      "bytes": 852,
+      "path": "istar_c11_rtl_receipt.json",
+      "sha256": "f248a75c39d4d87ddb61d8894c2c74179c2aac2cf7cd75c07265b31b6f4c6e6a"
+    },
+    {
+      "bytes": 4810,
+      "path": "istar_mesh_v1.0/math/math_proof_receipt.json",
+      "sha256": "4609cd457b0219f639f36bc9f353c3077a973b71526a1879168409337ade62ac"
+    },
+    {
+      "bytes": 40855,
+      "path": "istar_mesh_v1.0/math/nonabelian_dag_sheaf_proof.py",
+      "sha256": "4209349034fd88a750898a1d85e6246a0a2d2ea93a415ec49d64e8e0a7d0ee51"
+    },
+    {
+      "bytes": 12506,
+      "path": "istar_mesh_v1.0/redteam/redteam_audit_receipt.json",
+      "sha256": "f2b6d2fdfb24c5572eacaf58a752f789f73a00c947c124813637e1f839f7121c"
+    },
+    {
+      "bytes": 39563,
+      "path": "istar_mesh_v1.0/redteam/redteam_istar_mesh.py",
+      "sha256": "693b062f182e7f45551b585cec14a0ea08cd9072466b862dbf51b6165ed6e207"
+    },
+    {
+      "bytes": 58795,
+      "path": "istar_mesh_v1.0/sim/istar_mesh_byzantine_sim.py",
+      "sha256": "ca9cfa419fb1747a66081e5d1d07490fabe61257cac8d3b1867f5cee580c5173"
+    },
+    {
+      "bytes": 13216,
+      "path": "istar_mesh_v1.0/sim/sim_receipt.json",
+      "sha256": "10d29dacf7bde68e758ae45e22cb2b70ab24af6bd66538e004f03bd8bfef78f3"
+    },
+    {
+      "bytes": 19922,
+      "path": "istar_mesh_v1.0/wire/istar_mesh_wire.c",
+      "sha256": "52c42c9e8bece57d88988ef60b6025963dae699615dbc08ae4d0abc90709f801"
+    },
+    {
+      "bytes": 635,
+      "path": "istar_mesh_v1.0/wire/wire_receipt.json",
+      "sha256": "43109a43655b803f569728158d2a9de201fb7eb4ec3f185c56f0eacb3232ba32"
+    },
+    {
+      "bytes": 2567,
+      "path": "istar_mesh_v1.0_master_receipt.json",
+      "sha256": "ebb4f702c2d0f7b9d784c7c5e10232efe2856130c8dfb079692e320b74eb7d10"
+    },
+    {
+      "bytes": 54241,
+      "path": "istar_mesh_v1.0_suite.zip",
+      "sha256": "2af7c73f2570ff746894f3cc9d04a7b7e44a69eafedf6af643233b11ff1249e2"
+    },
+    {
+      "bytes": 11113,
+      "path": "ISTAR_SUBOS_ARCHITECTURE_AND_STANDARDS_v0.1.md",
+      "sha256": "5858c452b484413146efb4d2254dcfc3b9abb02d9ba0afce5dbc211bb9292d98"
+    },
+    {
+      "bytes": 228171,
+      "path": "istar_subos_kr_hqm_v0.9.0_suite.zip",
+      "sha256": "271dc67756cc9960b1f8ef07af58fa983cc300307fcacbcdf383b302e8ff6015"
+    },
+    {
+      "bytes": 2207,
+      "path": "istar_subos_receipt.json",
+      "sha256": "a8b780243745a54001522ce652c09bb80a2bc128c69194e24ffa3a650a022227"
+    },
+    {
+      "bytes": 87693,
+      "path": "istar_subos_v0.1.0_bundle.zip",
+      "sha256": "64b2be32767864fa238bc2d642a0f9ee9dc7e4e7916bdb4ea630897a65f43116"
+    },
+    {
+      "bytes": 107857,
+      "path": "istar_subos_v0.2.0_repo.zip",
+      "sha256": "9fe6f87430adfb64e09d4a6c1fdca075efa9cb8c01dbeddde83bd384706eed26"
+    },
+    {
+      "bytes": 78418,
+      "path": "istar_subos_v0.4.0_repo.zip",
+      "sha256": "53427dce33ea5e2ea2c4b2c57ab01a72caf81e0ef26a6f778d28840d151cfb6a"
+    },
+    {
+      "bytes": 96232,
+      "path": "istar_subos_v0.5.0_repo.zip",
+      "sha256": "f43f2c88f8d065461c2a3dbd8fbcfb593d4600fe19db4b701767b1921527afe7"
+    },
+    {
+      "bytes": 106699,
+      "path": "istar_subos_v0.6.0_repo.zip",
+      "sha256": "6642f4989feca97add9bddc67b1a80abeae41927f129387e2090ab0918777886"
+    },
+    {
+      "bytes": 160310,
+      "path": "istar_subos_v0.7.0_repo.zip",
+      "sha256": "b30f4d419f8c9770d2165db1a4714e7492f05ef4a4b710338ef1f2cf5c44ff14"
+    },
+    {
+      "bytes": 197689,
+      "path": "istar_subos_v0.8.0_repo.zip",
+      "sha256": "3ea668223a0f286f1765150c8f8afc0b45050183a88caa0d5004187d64b240ab"
+    },
+    {
+      "bytes": 5766,
+      "path": "ISTAR_SUBOS_VERIFICATION_REPORT_v0.2.md",
+      "sha256": "18f2cff3a4737ee6f26bd7405eccdc301f268e52292c56a810ce7def4cbe2ef3"
+    },
+    {
+      "bytes": 25266,
+      "path": "istar_swarm_os_v1.0/neural_bridge/neural_bridge_receipt.json",
+      "sha256": "af60f4bbc80c6759fb9208f767c36c2b83fd7714eee0bbcb8c01d605543a6809"
+    },
+    {
+      "bytes": 36675,
+      "path": "istar_swarm_os_v1.0/neural_bridge/neural_holonomy_bridge.py",
+      "sha256": "259b1c41500bbe6dc147b39741cb2dd97f3ae16772bf98696cc28f1e2e6ac58c"
+    },
+    {
+      "bytes": 21545,
+      "path": "istar_swarm_os_v1.0/runtime/istar_swarm_runtime.c",
+      "sha256": "638781c4d517c32995b03c4ec5ae1880450b6e715620668abefcf2e180e55b88"
+    },
+    {
+      "bytes": 859,
+      "path": "istar_swarm_os_v1.0/runtime/runtime_receipt.json",
+      "sha256": "ddb302eaf1d9c1aa26e1ada31dfe7e6ce60c7d3d6b67085f3a55283934923c9f"
+    },
+    {
+      "bytes": 52478,
+      "path": "istar_swarm_os_v1.0/trace_audit/istar_trace_auditor.c",
+      "sha256": "d773546989b76fa9abf717048ba31a231d009faae70755876e6ed069ab98ea47"
+    },
+    {
+      "bytes": 4373,
+      "path": "istar_swarm_os_v1.0/trace_audit/trace_audit_receipt.json",
+      "sha256": "2f24d4ae13e3e8eeba675f9463deb17c4958acc8be36c390185521487dd649b8"
+    },
+    {
+      "bytes": 74019,
+      "path": "istar_swarm_os_v1.0/warfare/swarm_warfare_bench.py",
+      "sha256": "4eb7b3897bd12f94e992563488471f86ccbe231270a7a13d97598217ea543394"
+    },
+    {
+      "bytes": 73382,
+      "path": "istar_swarm_os_v1.0/warfare/warfare_receipt.json",
+      "sha256": "44b017339c708046a2612c980f5a67ae398dcb5e0dbeaa854ffaebbc1ba972c7"
+    },
+    {
+      "bytes": 2884,
+      "path": "istar_swarm_os_v1.0_master_receipt.json",
+      "sha256": "57f46bee0efaabaa8c1bf938b65ee66917261e21f1389aa93be2968953aac67a"
+    },
+    {
+      "bytes": 55132,
+      "path": "istar_swarm_os_v1.0_suite.zip",
+      "sha256": "f0f08acce811e3d2c58772982b3764ca6a7cbffdb356a93a1efdc1def246056e"
+    },
+    {
+      "bytes": 7086,
+      "path": "istar_v0.9.0/track1_ct_simd/gen_istar_table.py",
+      "sha256": "01c32810b90057bd5c22582c38de8e2d90f4bd85b12f93eea846b82b7a27e9fc"
+    },
+    {
+      "bytes": 23200,
+      "path": "istar_v0.9.0/track1_ct_simd/istar_ct_simd.c",
+      "sha256": "d345abedb20e360e74f959443072fca00e227a0d728cdd76aa8663121fba8209"
+    },
+    {
+      "bytes": 16230,
+      "path": "istar_v0.9.0/track1_ct_simd/istar_ct_simd_v2.c",
+      "sha256": "e3420ea4bdb249bcc62fb184c06b9cadfa6a02a5f255af8f4f51917804de8600"
+    },
+    {
+      "bytes": 56778,
+      "path": "istar_v0.9.0/track1_ct_simd/istar_tables.h",
+      "sha256": "967acb74cd345aa5537fdc0c5f296e2fdd8edcbf9bb29fe80b945414c5c759c9"
+    },
+    {
+      "bytes": 1607,
+      "path": "istar_v0.9.0/track1_ct_simd/track1_ct_simd_receipt.json",
+      "sha256": "8771393afde4d9c5e62fbc2a79845f000aafac03d81fcb194da67b8782ce5e30"
+    },
+    {
+      "bytes": 40763,
+      "path": "istar_v0.9.0/track2_dual_metric/dual_metric_holonomy_v09.py",
+      "sha256": "9fbac450895e169132145ea57ee78de47c30692523c6776329a37d66b2a935b1"
+    },
+    {
+      "bytes": 13287,
+      "path": "istar_v0.9.0/track2_dual_metric/track2_dual_metric_receipt.json",
+      "sha256": "3f38e3884adad4eb5a3957101d6b30f1e2cd1319cf2ecb0c59e86f3dbb8cf875"
+    },
+    {
+      "bytes": 45410,
+      "path": "istar_v0.9.0/track3_kr_hqm_v09/istar_table.h",
+      "sha256": "ace2502ccd0fd6b7bf90bff9bbb3b7cc08dd00e4effcc9e3847b830fad46dc64"
+    },
+    {
+      "bytes": 8272,
+      "path": "istar_v0.9.0/track3_kr_hqm_v09/kr_hqm_certificates.json",
+      "sha256": "f1cd3aafab70290d26adba9857d2d9de0bbfed434edb1d82a85fd83dfdab37d4"
+    },
+    {
+      "bytes": 43031,
+      "path": "istar_v0.9.0/track3_kr_hqm_v09/kr_hqm_v09_proto.c",
+      "sha256": "714a3b1810c7b541fcc32739e517b619a210b0349d9e1223ec1ede4186e72556"
+    },
+    {
+      "bytes": 28895,
+      "path": "istar_v0.9.0/track3_kr_hqm_v09/kr_hqm_verify.py",
+      "sha256": "9464e5a97c7efd75f9b9af45fce492d2e1994aab802452947309ad5c676f9471"
+    },
+    {
+      "bytes": 2946,
+      "path": "istar_v0.9.0/track3_kr_hqm_v09/proto_bench_results.json",
+      "sha256": "6cec05ef9d3c95383b71c4421adbc119e93c5bd24aaf44b68b5292371ac90191"
+    },
+    {
+      "bytes": 7176,
+      "path": "istar_v0.9.0/track3_kr_hqm_v09/track3_kr_hqm_v09_receipt.json",
+      "sha256": "d84c5b8ec66742502ff59806198b06be42a527d9d20c45fc12ce9f6977703a5e"
+    },
+    {
+      "bytes": 8472,
+      "path": "istar_v0.9.0/track4_hw_kernel_formal/gen_istar_canonical.py",
+      "sha256": "a82216e910c067a994a966f34ae590b02c312d0248abd60db4e584b9df17a6a1"
+    },
+    {
+      "bytes": 9032,
+      "path": "istar_v0.9.0/track4_hw_kernel_formal/istar_axi_wrapper.v",
+      "sha256": "1cbc3a8c9e21d175f4fb29df5ad054a7361e3ab56fdeb3ea33381987f97ace80"
+    },
+    {
+      "bytes": 49152,
+      "path": "istar_v0.9.0/track4_hw_kernel_formal/istar_cayley_128x128.hex",
+      "sha256": "16141404ec8304c799f42cfdc973703e7c2f0ce2b4588f8eeee8a4d4155ac7d2"
+    },
+    {
+      "bytes": 83575,
+      "path": "istar_v0.9.0/track4_hw_kernel_formal/istar_cayley_table.h",
+      "sha256": "cf9696f45183e2ffb858921ebd860620df3e1563732076cc100b047662e5aec9"
+    },
+    {
+      "bytes": 5569,
+      "path": "istar_v0.9.0/track4_hw_kernel_formal/istar_ct_alu.v",
+      "sha256": "89f79a1e02ed7ae444907a24b95cf222d8f22878630915419dbaaa62fcaf6616"
+    },
+    {
+      "bytes": 8894,
+      "path": "istar_v0.9.0/track4_hw_kernel_formal/istar_lsm_v09.bpf.c",
+      "sha256": "04db18cb8f6b66023abf44ac1f37845a9db1b7f76df16882f4183dc21ad64126"
+    },
+    {
+      "bytes": 6676,
+      "path": "istar_v0.9.0/track4_hw_kernel_formal/istar_seccomp_v09.c",
+      "sha256": "af3d182dc7b3d7f81f50ff077845bb8176583f8ef1987be292b5b061c656603d"
+    },
+    {
+      "bytes": 18289,
+      "path": "istar_v0.9.0/track4_hw_kernel_formal/IStarCanonical.lean",
+      "sha256": "8d1fb7b9283dffa72ed7d03ae62f13ed9992291a72c0f09fca79032021e84201"
+    },
+    {
+      "bytes": 82486,
+      "path": "istar_v0.9.0/track4_hw_kernel_formal/synth_ecp5_alu.log",
+      "sha256": "460e0f7c96a897fc97165c1ca03795829ce5349a44ed5759bacdb428bff296d2"
+    },
+    {
+      "bytes": 149488,
+      "path": "istar_v0.9.0/track4_hw_kernel_formal/synth_ecp5_axi.log",
+      "sha256": "f11e01cbe9e9e727e13de5fde3565e246c938675ceca1704bebf7b89df36c265"
+    },
+    {
+      "bytes": 53459,
+      "path": "istar_v0.9.0/track4_hw_kernel_formal/synth_ecp5_lane.log",
+      "sha256": "ca0460ef610ba99e4b734a68056b6909bd5a73a818eb7893413f0c2b009778ba"
+    },
+    {
+      "bytes": 121386,
+      "path": "istar_v0.9.0/track4_hw_kernel_formal/synth_xilinx_alu.log",
+      "sha256": "cef313eeb0cfa3eac50a400cf50e132d6d26289d339882227509e8346d9e0dfe"
+    },
+    {
+      "bytes": 163713,
+      "path": "istar_v0.9.0/track4_hw_kernel_formal/synth_xilinx_axi.log",
+      "sha256": "6513b86c78cd3e5a6a6cfc038a8c2909a7fcc44a1cdd4fb2e8c0d6c6f0ef36b6"
+    },
+    {
+      "bytes": 96052,
+      "path": "istar_v0.9.0/track4_hw_kernel_formal/synth_xilinx_lane.log",
+      "sha256": "9dabd9a95f4e8b69ac3d9c1e369deba698e2f8d8c9909361ed14b599a375e99d"
+    },
+    {
+      "bytes": 12531,
+      "path": "istar_v0.9.0/track4_hw_kernel_formal/tb_istar_ct_alu.v",
+      "sha256": "93cd28e4694a4ce055ae6d2f9945b7be63b5adadf2010e8b29a9a5dfbd9475e7"
+    },
+    {
+      "bytes": 6918,
+      "path": "istar_v0.9.0/track4_hw_kernel_formal/track4_hw_kernel_formal_receipt.json",
+      "sha256": "9201241afe06bd78ff0ccf1e0beb5b79fdf69435af705fa14512e595aaa927cf"
+    },
+    {
+      "bytes": 6292,
+      "path": "istar_v09_master_receipt.json",
+      "sha256": "1740fde53ddd1243807863aa97ae39af57f02eb3f43a383ff99739de622aab17"
+    },
+    {
+      "bytes": 59565,
+      "path": "kr_hqm_autoblober_v0.4_suite.zip",
+      "sha256": "b9eb3101af3fe7bf9b1ac200469782274922e1788daab520fe0f0365f558197d"
+    },
+    {
+      "bytes": 5741,
+      "path": "KR_HQM_BLOB_OPTIMIZER_v0.3_REPORT.md",
+      "sha256": "b323d58f1be31f49e95c2ee4dc3e91d21c62823f9ee38308eeba7de2350c84fe"
+    },
+    {
+      "bytes": 65129,
+      "path": "kr_hqm_blob_optimizer_v0.3_suite.zip",
+      "sha256": "2e68f205e73f8b54b495f4dacdfe8f8e392e731c0ea279caa1a6a827c7c33155"
+    },
+    {
+      "bytes": 3536,
+      "path": "kr_hqm_blob_v03_receipt.json",
+      "sha256": "e50aae9dc8ee94af76785a8018c9e465e7482e21eeb1fa12a9fb0c9b53ce035f"
+    },
+    {
+      "bytes": 72642,
+      "path": "kr_hqm_realworld_v0.5_suite.zip",
+      "sha256": "e7712b529cee1ccc99c564dd9d662ced7c9d76e1cae4df3414adff7206194759"
+    },
+    {
+      "bytes": 7908,
+      "path": "KR_HQM_UNIVERSAL_v0.7_REPORT.md",
+      "sha256": "3a6c111a960be27457f36de155730eb85c283eb17e7dead688155aee24c67f9a"
+    },
+    {
+      "bytes": 77793,
+      "path": "kr_hqm_v0.6_pclmul_suite.zip",
+      "sha256": "46d0660dd31279bb85f42198e47670d8c3d2677bf68655627f4bb9f142a7b1d0"
+    },
+    {
+      "bytes": 88967,
+      "path": "kr_hqm_v0.7_universal_suite.zip",
+      "sha256": "2abd401492e14c58f1b562061e3bfb8b132f9d47fee3ca89a6bcc61a9e054198"
+    },
+    {
+      "bytes": 7319,
+      "path": "KR_HQM_v0.8_FRONTIER_REPORT.md",
+      "sha256": "b08cd758d4f8cbb0545f37a948d70855d56ad91988a68963efbfe018fb196f58"
+    },
+    {
+      "bytes": 83941,
+      "path": "kr_hqm_v0.8_suite.zip",
+      "sha256": "775794e3f3c3e3b4329776efaf2b49c3489238b6ec7581f3214254fffc754064"
+    },
+    {
+      "bytes": 8977,
+      "path": "kr_hqm_v07_universal_receipt.json",
+      "sha256": "77c4bfa7b67939e9deeefb3d57bd43eb7c1c24e36371faa70e44ace045ac2763"
+    },
+    {
+      "bytes": 5426,
+      "path": "kr_hqm_v08_receipt.json",
+      "sha256": "2a3e10ebc7a3229dbeee9afb837eea3bd57db6d389eda98340ff7c758fafa447"
+    },
+    {
+      "bytes": 1063,
+      "path": "LICENSE",
+      "sha256": "9a05cf22448bc765a227a90064abcdab21c2e5a9422437a1be12cb7d83f43602"
+    },
+    {
+      "bytes": 7713,
+      "path": "README.md",
+      "sha256": "9cc516f62ef05a989c01dd2c8b7d94992ef1215b18874e879d4c5d96d366c356"
+    },
+    {
+      "bytes": 30259,
+      "path": "s3_radial_experiments_suite_v1.zip",
+      "sha256": "60d90e6fac29c6909b1b081968c3ceff1a69eaefe9d75070358fd52607b0a0d9"
+    },
+    {
+      "bytes": 4713,
+      "path": "tests/test_istar_conformance.py",
+      "sha256": "1ee0fac9c2b6bfc0162b12b43262b0b827fd6ce1da580e69d792ceb223917537"
+    }
+  ],
+  "manifest_sha256": "3341b70194d587d4a2d548051c3cfb2f26947ec4aea1d5c861676f6cf067d33a",
+  "max_file_bytes": 1871114,
+  "repo": "Kier73/I_Star",
+  "schema": "vld.repo-manifest.v1",
+  "total_bytes": 8097008
+}

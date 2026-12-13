@@ -1,0 +1,48 @@
+{
+  "protocol": "I*-Mesh v1.0",
+  "timestamp_local": "2026-12-12T21:46:00-05:00",
+  "archive": "istar_mesh_v1.0_suite.zip",
+  "archive_bytes": 54241,
+  "archive_sha256": "2af7c73f2570ff746894f3cc9d04a7b7e44a69eafedf6af643233b11ff1249e2",
+  "file_count": 8,
+  "verified_pillars": {
+    "wire_engine": "93.01 Mpps (10.75 ns/pkt CT AVX-512 VBMI, 5.95 GB/s 64B headers), live UDP socket honest/reorder/trap/5-adic-tamper/64-chunk-OOO PASS",
+    "byzantine_swarm_1024": "73.1 KiB/round (3,134x smaller than PBFT, 560x smaller than Vector Clocks); 100% catch on 5 attack classes; 0.0000% false commits through f=45%; liveness cliff f=20.61% (B=8 6/8); 100% partition split/heal isolation",
+    "formal_dag_sheaf_math": "Theorem 1 SEC: 10,000/10,000 (100%) DAG convergence; Theorem 2 swap detection: 10,000/10,000 (100%, theoretical 1 - 1.25e-11 vs 0% CRDT); Theorem 3 Cech H^1 equivocation: 2,000/2,000 (100%) localization at N=64 & N=1024",
+    "redteam_audit_and_hardening": "Closed 4 real breaks: (1) S_{5,10} axis-disjointness (0/100,000 swaps), (2) 28.46 ns SipHash-2-4-128 keyed binding vs 0.296s MITM, (3) Dual-Tree VRF B=16/32 vs 74.89% B=8 capture, (4) LPS a==1 mod 4 + parent backward-walk vs -Q & permutation grinding"
+  },
+  "files": {
+    "istar_mesh_v1.0/wire/istar_mesh_wire.c": {
+      "bytes": 19922,
+      "sha256": "52c42c9e8bece57d88988ef60b6025963dae699615dbc08ae4d0abc90709f801"
+    },
+    "istar_mesh_v1.0/wire/wire_receipt.json": {
+      "bytes": 635,
+      "sha256": "43109a43655b803f569728158d2a9de201fb7eb4ec3f185c56f0eacb3232ba32"
+    },
+    "istar_mesh_v1.0/sim/istar_mesh_byzantine_sim.py": {
+      "bytes": 58795,
+      "sha256": "ca9cfa419fb1747a66081e5d1d07490fabe61257cac8d3b1867f5cee580c5173"
+    },
+    "istar_mesh_v1.0/sim/sim_receipt.json": {
+      "bytes": 13216,
+      "sha256": "10d29dacf7bde68e758ae45e22cb2b70ab24af6bd66538e004f03bd8bfef78f3"
+    },
+    "istar_mesh_v1.0/math/nonabelian_dag_sheaf_proof.py": {
+      "bytes": 40855,
+      "sha256": "4209349034fd88a750898a1d85e6246a0a2d2ea93a415ec49d64e8e0a7d0ee51"
+    },
+    "istar_mesh_v1.0/math/math_proof_receipt.json": {
+      "bytes": 4810,
+      "sha256": "4609cd457b0219f639f36bc9f353c3077a973b71526a1879168409337ade62ac"
+    },
+    "istar_mesh_v1.0/redteam/redteam_istar_mesh.py": {
+      "bytes": 39563,
+      "sha256": "693b062f182e7f45551b585cec14a0ea08cd9072466b862dbf51b6165ed6e207"
+    },
+    "istar_mesh_v1.0/redteam/redteam_audit_receipt.json": {
+      "bytes": 12506,
+      "sha256": "f2b6d2fdfb24c5572eacaf58a752f789f73a00c947c124813637e1f839f7121c"
+    }
+  }
+}

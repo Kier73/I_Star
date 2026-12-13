@@ -1,0 +1,285 @@
+{
+  "schema": "kr-hqm-v0.9-soundness-certificate-bundle",
+  "verifier": "kr_hqm_verify.py",
+  "sympy_version": "1.13.3",
+  "numpy_version": "2.1.3",
+  "total_kernels": 6,
+  "passed_count": 4,
+  "refused_count": 2,
+  "total_elapsed_ms": 727.65,
+  "certificates": [
+    {
+      "kernel_id": "a_istar_120_plus_8_traps",
+      "name": "I* Binary Icosahedral Group (120) + 8 Absorbing Traps",
+      "verdict": "PASS",
+      "arithmetic_domain": "Exact finite monoid over Z[phi]/4 (zero floating-point / zero truncation)",
+      "method": "Exhaustive 128^3 = 2,097,152 triple verification + group inverse & ideal closure check",
+      "evidence": {
+        "order": 128,
+        "triples_checked": 2097152,
+        "identity_element": 0,
+        "associative": true,
+        "trap_count": 8,
+        "trap_two_sided_ideal_closed": true,
+        "trap_first_fault_absorbing": true,
+        "counterexample": null,
+        "elapsed_ms": 13.866,
+        "group_order": 120,
+        "all_group_elements_invertible": true,
+        "floating_point_free": true,
+        "truncation_free": true
+      }
+    },
+    {
+      "kernel_id": "b_ar2_matrix_z2_64",
+      "name": "AR(2) 3x3 Matrix Monoid over Z_{2^64}",
+      "verdict": "PASS",
+      "arithmetic_domain": "Commutative ring Z_{2^64} (exact modular wraparound, no truncation)",
+      "method": "SymPy symbolic 3x3 matrix associativity proof + 10,000 concrete Z_{2^64} triples",
+      "evidence": {
+        "sympy_symbolic_diff_is_zero": true,
+        "affine_bottom_row_closed": true,
+        "randomized_z64_trials": 10000,
+        "randomized_z64_passed": true,
+        "floating_point_free": true,
+        "truncation_free": true,
+        "elapsed_ms": 519.353
+      }
+    },
+    {
+      "kernel_id": "c_q16_fixed_point_ar2",
+      "name": "Q16.16 Fixed-Point Right-Shift (>> 16) AR(2) Matrix Operator",
+      "verdict": "FAIL_CLOSED",
+      "refusal_reason": "Non-associative fixed-point truncation (>> 16 breaks ring distributivity/associativity)",
+      "arithmetic_domain": "Q16.16 fixed-point with arithmetic right-shift >> 16",
+      "method": "SymPy floor-truncation non-identity check + concrete AR(2) counterexample search",
+      "evidence": {
+        "associative": false,
+        "truncation_free": false,
+        "floating_point_free": true,
+        "sympy_scalar_floor_witness_delta": -1,
+        "counterexample_found_on_attempt": 1,
+        "counterexample": {
+          "a": [
+            [
+              -72703,
+              -117960,
+              13122
+            ],
+            [
+              65536,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              65536
+            ]
+          ],
+          "b": [
+            [
+              -2679,
+              -14046,
+              -57914
+            ],
+            [
+              65536,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              65536
+            ]
+          ],
+          "c": [
+            [
+              -77336,
+              -85492,
+              90136
+            ],
+            [
+              65536,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              65536
+            ]
+          ],
+          "lhs_ab_c": [
+            [
+              151275,
+              150003,
+              -80783
+            ],
+            [
+              -10885,
+              3494,
+              -61599
+            ],
+            [
+              0,
+              0,
+              65536
+            ]
+          ],
+          "rhs_a_bc": [
+            [
+              151274,
+              150003,
+              -80781
+            ],
+            [
+              -10885,
+              3494,
+              -61599
+            ],
+            [
+              0,
+              0,
+              65536
+            ]
+          ],
+          "differing_entries": [
+            {
+              "row": 0,
+              "col": 0,
+              "lhs": 151275,
+              "rhs": 151274,
+              "delta": 1
+            },
+            {
+              "row": 0,
+              "col": 2,
+              "lhs": -80783,
+              "rhs": -80781,
+              "delta": -2
+            }
+          ]
+        },
+        "elapsed_ms": 10.57
+      }
+    },
+    {
+      "kernel_id": "d_ieee754_float64_accumulator",
+      "name": "IEEE-754 Binary64 Floating-Point Addition Accumulator",
+      "verdict": "FAIL_CLOSED",
+      "refusal_reason": "IEEE-754 floating-point rounding is non-associative; parallel prefix/chunk reduction is unsound",
+      "arithmetic_domain": "IEEE-754 binary64 (double)",
+      "method": "Static type-gate rejection + canonical & randomized binary64 counterexample verification",
+      "evidence": {
+        "associative": false,
+        "floating_point_free": false,
+        "truncation_free": false,
+        "canonical_counterexample": {
+          "a": 1e+16,
+          "b": -1e+16,
+          "c": 1.0,
+          "lhs_ab_c": 1.0,
+          "rhs_a_bc": 0.0,
+          "lhs_hex": "0x1.0000000000000p+0",
+          "rhs_hex": "0x0.0p+0"
+        },
+        "randomized_counterexample": {
+          "attempt": 33,
+          "a": -305399.4271093132,
+          "b": -863181.4836201597,
+          "c": -295156.87142070825,
+          "lhs_ab_c": -1463737.7821501812,
+          "rhs_a_bc": -1463737.782150181,
+          "lhs_hex": "-0x1.655b9c83afe89p+20",
+          "rhs_hex": "-0x1.655b9c83afe88p+20"
+        },
+        "elapsed_ms": 0.034
+      }
+    },
+    {
+      "kernel_id": "e_protobuf_varint_monoid",
+      "name": "Protobuf Varint Continuation-Bit & Overlong-Trap Monoid (111 states) + Z_2 Tag-Parity",
+      "verdict": "PASS",
+      "arithmetic_domain": "Exact finite 111-state monoid x (Z>=0, +) x (Z_2, XOR)",
+      "method": "Exhaustive 111^3 = 1,367,631 triple verification + SymPy count/parity proof",
+      "evidence": {
+        "order": 111,
+        "triples_checked": 1367631,
+        "identity_element": 0,
+        "associative": true,
+        "trap_count": 1,
+        "trap_two_sided_ideal_closed": true,
+        "trap_first_fault_absorbing": true,
+        "counterexample": null,
+        "elapsed_ms": 9.465,
+        "count_homomorphism_associative": true,
+        "tag_parity_xor_associative": true,
+        "floating_point_free": true,
+        "truncation_free": true
+      }
+    },
+    {
+      "kernel_id": "f_spin4_istar_x_istar_dyck2",
+      "name": "Spin(4) = I* x I* Dyck-2 / Nested-Frame Homomorphism (14,400 elements)",
+      "verdict": "PASS",
+      "arithmetic_domain": "Direct product finite group I* x I* (order 14,400, exact Cayley table)",
+      "method": "Exhaustive I* factor proof (120^3) + direct-product theorem + 50,000 I*xI* triples + commutator/kernel check",
+      "evidence": {
+        "factor_order": 120,
+        "product_group_order": 14400,
+        "factor_triples_checked": 1728000,
+        "factor_associative": true,
+        "direct_product_rand_trials": 50000,
+        "direct_product_rand_passed": true,
+        "generators": {
+          "lbrace": {
+            "idx": [
+              76,
+              77
+            ],
+            "orders": [
+              10,
+              10
+            ]
+          },
+          "rbrace": {
+            "idx": [
+              87,
+              86
+            ]
+          },
+          "lbrack": {
+            "idx": [
+              100,
+              22
+            ],
+            "orders": [
+              6,
+              5
+            ]
+          },
+          "rbrack": {
+            "idx": [
+              119,
+              33
+            ]
+          }
+        },
+        "inverse_cancellation_ok": true,
+        "catches_cross_nesting_curly_square": true,
+        "cross_nesting_commutator": [
+          103,
+          101
+        ],
+        "known_kernel_collision_30_30_detected": true,
+        "soundness_note": "Spin(4)=I*xI* is an associative fast-rejector; exact Dyck-2 soundness requires Pass-2 associative stack-merge monoid to reject kernel collisions like {^30 [^30 }^30 ]^30.",
+        "floating_point_free": true,
+        "truncation_free": true,
+        "elapsed_ms": 116.796
+      }
+    }
+  ],
+  "bundle_sha256": "ae6a5854240e39fd1fad5f52416a3c5e95a9a4e418b9ce5ec58008e3802cd3a6"
+}

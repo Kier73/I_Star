@@ -1,0 +1,28 @@
+{
+  "canonical_table_sha256": "90e3d2062e8bed34f9b32c707e441c18a86d996e246a71238041dc9095a8183f",
+  "compiler": "gcc -O3 -std=c11 -Wall -Wextra -Werror",
+  "ebpf_kernel_load_note": "gVisor sandbox kernel does not expose host BPF_LSM; istar_lsm.bpf.c ready for Linux 6.x test computer",
+  "ebpf_lsm_source_present": true,
+  "elapsed_ms": 2692,
+  "live_scenarios": {
+    "exploit_control_without_istar_leaked_bytes": 27,
+    "exploit_control_without_istar_rc": 0,
+    "exploit_trapped_with_istar_leaked_bytes": 0,
+    "exploit_trapped_with_istar_rc": 122,
+    "standard_posix_utilities_zero_false_positives": true,
+    "unmodified_legitimate_elf_rc": 0,
+    "unmodified_legitimate_vault_bytes": 28
+  },
+  "receipt_sha256": "7de5b90f0c8770d312904bc42d163f74bd295bde4d01b3726365aac48157149b",
+  "schema": "istar.gate3_linux_absorption.v1",
+  "syscall_overhead_7x_alternating": {
+    "baseline_median_ns_ppm": 897950000,
+    "calls_per_run": 200000,
+    "delta_overhead_ns_ppm": 37060000,
+    "istar_preload_median_ns_ppm": 935010000,
+    "meets_35ns_budget": false,
+    "paired_runs": 7,
+    "relative_overhead_ppm": 41272
+  },
+  "warnings": 0
+}

@@ -1,0 +1,48 @@
+{
+  "system": "I*-Swarm OS v1.0 \u2014 Full-Stack Holonomic Multi-Agent Execution Fabric",
+  "timestamp_local": "2026-12-12T21:58:00-05:00",
+  "archive": "istar_swarm_os_v1.0_suite.zip",
+  "archive_bytes": 55132,
+  "archive_sha256": "f0f08acce811e3d2c58772982b3764ca6a7cbffdb356a93a1efdc1def246056e",
+  "file_count": 8,
+  "verified_layers": {
+    "layer1_neural_bridge": "MLP 32->128->128->32->S^3^8 + Calibrated I* Voronoi K3 Barrier (alpha=0.70): 100% acc / 0% abst at sigma<=0.02 (T=256 vs 0% float collapse), 0.00% stochastic UTE up to sigma=0.12, PGD eps=0.25 UTE cut 26.0%->0.5%, 2,000/2,000 contains_float==False, 19.08 us/step",
+    "layer2_swarm_warfare": "2,820 episodes across N={16,64,256}: Overall ASR 0.05% vs 34.34% Guardrail & 61.16% Abelian/Merkle; 0.00% prompt-injection ASR, 0.00% Step-0 hallucination false-commit, 0.00% replay ASR, 0.56% Sybil ASR at f=33% (Dual-Tree VRF B=16), 100.00% async 64-subagent SEC convergence",
+    "layer3_trace_auditor": "64 MiB out-of-order multi-agent JSON-RPC trace auditor: 7.83 GB/s best / 6.92 GB/s mean (6.21x vs scalar -O3, single-core), bit-exact across 4 shuffled shard orders, 5/5 hidden adversarial faults pinpointed to exact shard & checkpoint",
+    "layer4_os_runtime": "Live multi-process C11 UDP socket runtime: 41.87 ns/tool-call (23.88M hardened tool-calls/sec 1-core), live seccomp-bpf EPERM kernel lockdown triggered on prompt-injected order swap, 100% MAC forgery & LPS -Q sign-flip rejection"
+  },
+  "files": {
+    "istar_swarm_os_v1.0/runtime/istar_swarm_runtime.c": {
+      "bytes": 21545,
+      "sha256": "638781c4d517c32995b03c4ec5ae1880450b6e715620668abefcf2e180e55b88"
+    },
+    "istar_swarm_os_v1.0/runtime/runtime_receipt.json": {
+      "bytes": 859,
+      "sha256": "ddb302eaf1d9c1aa26e1ada31dfe7e6ce60c7d3d6b67085f3a55283934923c9f"
+    },
+    "istar_swarm_os_v1.0/warfare/swarm_warfare_bench.py": {
+      "bytes": 74019,
+      "sha256": "4eb7b3897bd12f94e992563488471f86ccbe231270a7a13d97598217ea543394"
+    },
+    "istar_swarm_os_v1.0/warfare/warfare_receipt.json": {
+      "bytes": 73382,
+      "sha256": "44b017339c708046a2612c980f5a67ae398dcb5e0dbeaa854ffaebbc1ba972c7"
+    },
+    "istar_swarm_os_v1.0/trace_audit/istar_trace_auditor.c": {
+      "bytes": 52478,
+      "sha256": "d773546989b76fa9abf717048ba31a231d009faae70755876e6ed069ab98ea47"
+    },
+    "istar_swarm_os_v1.0/trace_audit/trace_audit_receipt.json": {
+      "bytes": 4373,
+      "sha256": "2f24d4ae13e3e8eeba675f9463deb17c4958acc8be36c390185521487dd649b8"
+    },
+    "istar_swarm_os_v1.0/neural_bridge/neural_holonomy_bridge.py": {
+      "bytes": 36675,
+      "sha256": "259b1c41500bbe6dc147b39741cb2dd97f3ae16772bf98696cc28f1e2e6ac58c"
+    },
+    "istar_swarm_os_v1.0/neural_bridge/neural_bridge_receipt.json": {
+      "bytes": 25266,
+      "sha256": "af60f4bbc80c6759fb9208f767c36c2b83fd7714eee0bbcb8c01d605543a6809"
+    }
+  }
+}

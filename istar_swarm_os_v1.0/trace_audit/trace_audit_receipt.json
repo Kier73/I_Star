@@ -1,0 +1,134 @@
+{
+  "artifact": "KR-HQM + I*-Mesh Multi-GB/s Out-of-Order Multi-Agent Execution Trace Auditor",
+  "timestamp_utc": "2026-12-13T02:55:40.893166+00:00",
+  "environment": {
+    "cpu_model": "Intel(R) Xeon(R) Platinum 8481C",
+    "compiler": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0",
+    "compile_cmd": "gcc -O3 -march=native -Wall -Wextra -Werror -I/tmp/istar_v09_track1 istar_trace_auditor.c -o istar_trace_auditor",
+    "arch": "x86_64"
+  },
+  "sha256": {
+    "istar_trace_auditor.c": "d773546989b76fa9abf717048ba31a231d009faae70755876e6ed069ab98ea47",
+    "istar_trace_auditor": "d2af1865a913e4670ce80a263408aa844796a4dab7498a975ed3d4dd1bde8901",
+    "istar_tables.h": "967acb74cd345aa5537fdc0c5f296e2fdd8edcbf9bb29fe80b945414c5c759c9"
+  },
+  "results": {
+    "corpus": {
+      "total_bytes": 67108864,
+      "total_mib": 64,
+      "num_shards": 64,
+      "shard_bytes": 1048576,
+      "frames_per_shard": 256,
+      "total_checkpoints": 16384,
+      "json_delimiters": 3418856,
+      "generation_ms": 118.931
+    },
+    "parity": {
+      "bit_exact_parity": true,
+      "ooo_permutations_verified": 4,
+      "global_holonomy8_hex": "0x191e1b181a20161c",
+      "spin4_gL": 0,
+      "spin4_gR": 0,
+      "dyck_valid": true,
+      "clean_faults": 0
+    },
+    "benchmarks": {
+      "scalar_o3": {
+        "runs": 5,
+        "mean_ms": 58.458,
+        "best_ms": 53.223,
+        "mean_gb_s": 1.148,
+        "best_gb_s": 1.261,
+        "best_gib_s": 1.174
+      },
+      "avx512_ooo": {
+        "runs": 20,
+        "mean_ms": 9.696,
+        "best_ms": 8.57,
+        "mean_gb_s": 6.921,
+        "best_gb_s": 7.831,
+        "best_gib_s": 7.293
+      },
+      "speedup_vs_scalar_mean": 6.029,
+      "speedup_vs_scalar_best": 6.21,
+      "sink_guard": "0x191e1b181a143cf4"
+    },
+    "adversarial_faults": {
+      "detected": 5,
+      "localized_exact": 5,
+      "total": 5,
+      "cases": [
+        {
+          "id": "fault_a_causal_swap",
+          "name": "Swapped adjacent tool call in shard 37 (non-Abelian commutator)",
+          "target_shard": 37,
+          "target_shard_right": -1,
+          "target_ckpt": 101,
+          "expected_err_mask": "0x04",
+          "observed_err_mask": "0x04",
+          "detected": true,
+          "localized_exact": true,
+          "spin4_bypassed": true,
+          "norm_bypassed": true,
+          "holonomy_bypassed": false
+        },
+        {
+          "id": "fault_b_spin4_kernel_boundary",
+          "name": "Spin(4) kernel collision ({^30 [^30 }^30 ]^30) straddling shard 31/32",
+          "target_shard": 31,
+          "target_shard_right": 32,
+          "target_ckpt": -1,
+          "expected_err_mask": "0x02",
+          "observed_err_mask": "0x02",
+          "detected": true,
+          "localized_exact": true,
+          "spin4_bypassed": true,
+          "norm_bypassed": true,
+          "holonomy_bypassed": true
+        },
+        {
+          "id": "fault_c_epoch_replay",
+          "name": "Replayed approval checkpoint from earlier epoch (5-adic norm depth)",
+          "target_shard": 19,
+          "target_shard_right": -1,
+          "target_ckpt": 140,
+          "expected_err_mask": "0x10",
+          "observed_err_mask": "0x34",
+          "detected": true,
+          "localized_exact": true,
+          "spin4_bypassed": true,
+          "norm_bypassed": false,
+          "holonomy_bypassed": false
+        },
+        {
+          "id": "fault_d_neg_q_grinding",
+          "name": "-Q sign-flip grinding attack on 5-adic coordinate (LPS a == 1 mod 4)",
+          "target_shard": 48,
+          "target_shard_right": -1,
+          "target_ckpt": 77,
+          "expected_err_mask": "0x08",
+          "observed_err_mask": "0x68",
+          "detected": true,
+          "localized_exact": true,
+          "spin4_bypassed": true,
+          "norm_bypassed": true,
+          "holonomy_bypassed": true
+        },
+        {
+          "id": "fault_e_cap_bitflip_siphash",
+          "name": "Forged capability bit flip with unkeyed holonomy match (SipHash-2-4-128)",
+          "target_shard": 55,
+          "target_shard_right": -1,
+          "target_ckpt": 200,
+          "expected_err_mask": "0x40",
+          "observed_err_mask": "0x40",
+          "detected": true,
+          "localized_exact": true,
+          "spin4_bypassed": true,
+          "norm_bypassed": true,
+          "holonomy_bypassed": true
+        }
+      ]
+    }
+  }
+}

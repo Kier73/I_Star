@@ -1,0 +1,176 @@
+{
+  "elapsed_ms": 9679,
+  "frontend": "GCC_GIMPLE_SSA",
+  "functions": {
+    "ar2_ring_u64": {
+      "frontend": "GCC_GIMPLE_SSA",
+      "ok": true,
+      "tier": "TIER1S_AR2_MAT3_U64",
+      "word_monoid_params": {
+        "b_off": 7,
+        "b_scale": 1,
+        "c1": 3,
+        "c2": 5,
+        "init_y1": 1,
+        "init_y2": 0,
+        "witnesses": 256
+      }
+    },
+    "arx64_mixer": {
+      "frontend": "GCC_GIMPLE_SSA",
+      "ok": false,
+      "tier": "TIER4_STATE_BOUND_REFUSED",
+      "violations": [
+        "EXCEEDED_512_STATES"
+      ]
+    },
+    "bad_float_iir": {
+      "frontend": "GCC_GIMPLE_SSA",
+      "ok": false,
+      "tier": "TIER4_GIMPLE_PURITY_REFUSED",
+      "violations": [
+        "GIMPLE_FLOAT_RETURN",
+        "GIMPLE_FLOAT_NON_ASSOCIATIVE"
+      ]
+    },
+    "csv_row_scan": {
+      "frontend": "GCC_GIMPLE_SSA",
+      "ok": true,
+      "raw_states": 5,
+      "targets": {
+        "native_avx2": {
+          "c_file": "v07_opt_csv_row_scan_native_avx2.c",
+          "minimal_states": 4,
+          "n_classes": 4,
+          "stage2_accel": "STAGE2_QUOTE_PARITY",
+          "trap_zero_enabled": false,
+          "zero_x86_intrinsics": false
+        },
+        "portable_vec": {
+          "c_file": "v07_opt_csv_row_scan_portable_vec.c",
+          "minimal_states": 4,
+          "n_classes": 4,
+          "stage2_accel": "STAGE2_QUOTE_PARITY",
+          "trap_zero_enabled": false,
+          "zero_x86_intrinsics": true
+        },
+        "scalar": {
+          "c_file": "v07_opt_csv_row_scan_scalar.c",
+          "minimal_states": 4,
+          "n_classes": 4,
+          "stage2_accel": "STAGE2_QUOTE_PARITY",
+          "trap_zero_enabled": false,
+          "zero_x86_intrinsics": true
+        }
+      },
+      "tier": "FSM_COMPILED_3TARGET"
+    },
+    "jq_json_scan": {
+      "frontend": "GCC_GIMPLE_SSA",
+      "ok": true,
+      "raw_states": 4,
+      "targets": {
+        "native_avx2": {
+          "c_file": "v07_opt_jq_json_scan_native_avx2.c",
+          "minimal_states": 4,
+          "n_classes": 4,
+          "stage2_accel": "STAGE2_ESC_PARITY",
+          "trap_zero_enabled": false,
+          "zero_x86_intrinsics": false
+        },
+        "portable_vec": {
+          "c_file": "v07_opt_jq_json_scan_portable_vec.c",
+          "minimal_states": 4,
+          "n_classes": 4,
+          "stage2_accel": "STAGE2_ESC_PARITY",
+          "trap_zero_enabled": false,
+          "zero_x86_intrinsics": true
+        },
+        "scalar": {
+          "c_file": "v07_opt_jq_json_scan_scalar.c",
+          "minimal_states": 4,
+          "n_classes": 4,
+          "stage2_accel": "STAGE2_ESC_PARITY",
+          "trap_zero_enabled": false,
+          "zero_x86_intrinsics": true
+        }
+      },
+      "tier": "FSM_COMPILED_3TARGET"
+    },
+    "kadane_tail_i64": {
+      "frontend": "GCC_GIMPLE_SSA",
+      "ok": true,
+      "tier": "TIER1S_TROPICAL_I64",
+      "word_monoid_params": {
+        "c_const": 0,
+        "d_bias": 0,
+        "init": 0,
+        "input_sext8": true,
+        "witnesses": 256
+      }
+    },
+    "pico_http11_frame": {
+      "frontend": "GCC_GIMPLE_SSA",
+      "ok": true,
+      "raw_states": 22,
+      "targets": {
+        "native_avx2": {
+          "c_file": "v07_opt_pico_http11_frame_native_avx2.c",
+          "minimal_states": 20,
+          "n_classes": 14,
+          "stage2_accel": "STAGE2_SELFLOOP_SKIP",
+          "trap_zero_enabled": true,
+          "zero_x86_intrinsics": false
+        },
+        "portable_vec": {
+          "c_file": "v07_opt_pico_http11_frame_portable_vec.c",
+          "minimal_states": 20,
+          "n_classes": 14,
+          "stage2_accel": "STAGE2_SELFLOOP_SKIP",
+          "trap_zero_enabled": true,
+          "zero_x86_intrinsics": true
+        },
+        "scalar": {
+          "c_file": "v07_opt_pico_http11_frame_scalar.c",
+          "minimal_states": 20,
+          "n_classes": 14,
+          "stage2_accel": "STAGE2_SELFLOOP_SKIP",
+          "trap_zero_enabled": true,
+          "zero_x86_intrinsics": true
+        }
+      },
+      "tier": "FSM_COMPILED_3TARGET"
+    },
+    "poly_hash_u64": {
+      "frontend": "GCC_GIMPLE_SSA",
+      "ok": true,
+      "tier": "TIER1S_AFFINE_U64",
+      "word_monoid_params": {
+        "a": 6364136223846793005,
+        "b_off": 1442695040888963407,
+        "b_scale": 1,
+        "init": 1469598103934665603,
+        "witnesses": 256
+      }
+    },
+    "zlib_adler32": {
+      "frontend": "GCC_GIMPLE_SSA",
+      "ok": true,
+      "tier": "TIER1S_ADLER32_MAT2",
+      "word_monoid_params": {
+        "init_s1": 1,
+        "init_s2": 0,
+        "modulus": 65521,
+        "witnesses": 256
+      }
+    }
+  },
+  "input_file": "real_c_corpus_v08.c",
+  "receipt_sha256": "c84c1535a1f663f2aca74cbd19eaf46e3d24da260ec444516435ba2e4cf076ef",
+  "schema": "istar.kr_hqm_opt_certificate.v1",
+  "targets_requested": [
+    "scalar",
+    "portable_vec",
+    "native_avx2"
+  ]
+}

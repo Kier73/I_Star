@@ -1,0 +1,373 @@
+{
+  "attacks": {
+    "attack_1_algebraic_center_blind_spot": {
+      "attack_1a_central_evasion_rate": 1.0,
+      "attack_1b_same_generator_evasion_rate": 1.0,
+      "center_size": 2,
+      "conjugacy_classes": 9,
+      "eight_lane_uniform_evasion_rate": 1.0011291503906246e-09,
+      "group_order": 120,
+      "mitigated_axis_disjoint_1lane_evasion_rate": 0.0,
+      "mitigated_axis_disjoint_8lane_evasion_rate": 0.0,
+      "mitigated_mc_evasions": 0,
+      "mitigated_mc_trials": 100000,
+      "noncentral_118_1lane_evasion_rate": 0.04337833955759839,
+      "noncentral_118_8lane_evasion_rate": 1.2536704579387918e-11,
+      "order_5_10_pool_size": 48,
+      "order_5_10_unconstrained_1lane_evasion_rate": 0.16666666666666666,
+      "order_5_10_unconstrained_8lane_evasion_rate": 5.95374180765127e-07,
+      "order_distribution": {
+        "1": 1,
+        "2": 1,
+        "3": 20,
+        "4": 30,
+        "5": 24,
+        "6": 20,
+        "10": 24
+      },
+      "single_lane_central_commutation_rate": 0.03305555555555555,
+      "single_lane_noncentral_commutation_rate": 0.041944444444444444,
+      "single_lane_uniform_commutation_rate": 0.075,
+      "sylow5_c10_axes_count": 6
+    },
+    "attack_2_unkeyed_forgery_and_mitm": {
+      "bench_blake2s_128_py_mpps": 1.8161174704695335,
+      "bench_blake2s_128_py_ns_per_op": 550.625175001187,
+      "bench_hmac_sha256_128_py_mpps": 0.6199003337262129,
+      "bench_hmac_sha256_128_py_ns_per_op": 1613.1625449997955,
+      "bench_siphash24_128_c_mpps": 35.132,
+      "bench_siphash24_128_c_ns_per_op": 28.464,
+      "eight_lane_bits": 55.25512476486815,
+      "eight_lane_state_space": 42998169600000000,
+      "mitigation_empirical_forgery_hits": 0,
+      "mitigation_mac_bits": 128,
+      "mitigation_theoretical_forgery_prob": 2.938735877055719e-39,
+      "mitm_complexity_ops": 207360000,
+      "mitm_time_avx512_0p7gops_sec": 0.29622857142857145,
+      "single_lane_bits": 6.906890595608519,
+      "unkeyed_coupled_mitm_ms": 29.693135000343318,
+      "unkeyed_coupled_mitm_ops": 16846,
+      "unkeyed_coupled_mitm_verified": true,
+      "unkeyed_independent_lane_forgery_rate": 1.0
+    },
+    "attack_3_single_cluster_capture": {
+      "N": 1024,
+      "baseline_static_B8_M128": {
+        "10%": {
+          "ge_4_majority": {
+            "B": 8,
+            "K_byzantine": 102,
+            "M": 128,
+            "N": 1024,
+            "f": 0.1,
+            "indep_approx_at_least_one": 0.45632158400901235,
+            "mc_at_least_one": 0.46575,
+            "p_single_cluster": 0.004749601627618073,
+            "threshold": 4,
+            "union_bound_at_least_one": 0.6079490083351133
+          },
+          "ge_5_supermajority": {
+            "B": 8,
+            "K_byzantine": 102,
+            "M": 128,
+            "N": 1024,
+            "f": 0.1,
+            "indep_approx_at_least_one": 0.048940207915213696,
+            "mc_at_least_one": 0.0494,
+            "p_single_cluster": 0.00039194149553216866,
+            "threshold": 5,
+            "union_bound_at_least_one": 0.05016851142811759
+          }
+        },
+        "20%": {
+          "ge_4_majority": {
+            "B": 8,
+            "K_byzantine": 205,
+            "M": 128,
+            "N": 1024,
+            "f": 0.2,
+            "indep_approx_at_least_one": 0.9993518863421067,
+            "mc_at_least_one": 0.99995,
+            "p_single_cluster": 0.0557412350556569,
+            "threshold": 4,
+            "union_bound_at_least_one": 1.0
+          },
+          "ge_5_supermajority": {
+            "B": 8,
+            "K_byzantine": 205,
+            "M": 128,
+            "N": 1024,
+            "f": 0.2,
+            "indep_approx_at_least_one": 0.7294140681189933,
+            "mc_at_least_one": 0.74885,
+            "p_single_cluster": 0.010160263107400085,
+            "threshold": 5,
+            "union_bound_at_least_one": 1.0
+          }
+        },
+        "33%": {
+          "ge_4_majority": {
+            "B": 8,
+            "K_byzantine": 338,
+            "M": 128,
+            "N": 1024,
+            "f": 0.33,
+            "indep_approx_at_least_one": 0.9999999999999999,
+            "mc_at_least_one": 1.0,
+            "p_single_cluster": 0.25132750313882046,
+            "threshold": 4,
+            "union_bound_at_least_one": 1.0
+          },
+          "ge_5_supermajority": {
+            "B": 8,
+            "K_byzantine": 338,
+            "M": 128,
+            "N": 1024,
+            "f": 0.33,
+            "indep_approx_at_least_one": 0.9999864067217692,
+            "mc_at_least_one": 1.0,
+            "p_single_cluster": 0.08382361082373481,
+            "threshold": 5,
+            "union_bound_at_least_one": 1.0
+          }
+        },
+        "5%": {
+          "ge_4_majority": {
+            "B": 8,
+            "K_byzantine": 51,
+            "M": 128,
+            "N": 1024,
+            "f": 0.05,
+            "indep_approx_at_least_one": 0.0414362266880407,
+            "mc_at_least_one": 0.04165,
+            "p_single_cluster": 0.0003305639783746428,
+            "threshold": 4,
+            "union_bound_at_least_one": 0.042312189231954275
+          },
+          "ge_5_supermajority": {
+            "B": 8,
+            "K_byzantine": 51,
+            "M": 128,
+            "N": 1024,
+            "f": 0.05,
+            "indep_approx_at_least_one": 0.0016140953643202227,
+            "mc_at_least_one": 0.0018,
+            "p_single_cluster": 1.2620228330466054e-05,
+            "threshold": 5,
+            "union_bound_at_least_one": 0.0016153892262996549
+          }
+        }
+      },
+      "mitigated_B16_M64": {
+        "10%": {
+          "ge_11_bft": {
+            "B": 16,
+            "K_byzantine": 102,
+            "M": 64,
+            "N": 1024,
+            "f": 0.1,
+            "indep_approx_at_least_one": 1.0514952279994105e-06,
+            "mc_at_least_one": 0.0,
+            "p_single_cluster": 1.6429621466419967e-08,
+            "threshold": 11,
+            "union_bound_at_least_one": 1.0514957738508779e-06
+          },
+          "ge_9_majority": {
+            "B": 16,
+            "K_byzantine": 102,
+            "M": 64,
+            "N": 1024,
+            "f": 0.1,
+            "indep_approx_at_least_one": 0.0002787643166524134,
+            "mc_at_least_one": 0.0004,
+            "p_single_cluster": 4.356290177739737e-06,
+            "threshold": 9,
+            "union_bound_at_least_one": 0.0002788025713753432
+          }
+        },
+        "20%": {
+          "ge_11_bft": {
+            "B": 16,
+            "K_byzantine": 205,
+            "M": 64,
+            "N": 1024,
+            "f": 0.2,
+            "indep_approx_at_least_one": 0.001771479014955446,
+            "mc_at_least_one": 0.00165,
+            "p_single_cluster": 2.7703521553774505e-05,
+            "threshold": 11,
+            "union_bound_at_least_one": 0.0017730253794415683
+          },
+          "ge_9_majority": {
+            "B": 16,
+            "K_byzantine": 205,
+            "M": 64,
+            "N": 1024,
+            "f": 0.2,
+            "indep_approx_at_least_one": 0.08308418263985351,
+            "mc_at_least_one": 0.08225,
+            "p_single_cluster": 0.0013543884426733357,
+            "threshold": 9,
+            "union_bound_at_least_one": 0.08668086033109348
+          }
+        },
+        "33%": {
+          "ge_11_bft": {
+            "B": 16,
+            "K_byzantine": 338,
+            "M": 64,
+            "N": 1024,
+            "f": 0.33,
+            "indep_approx_at_least_one": 0.1990354420437781,
+            "mc_at_least_one": 0.20245,
+            "p_single_cluster": 0.003461784474166607,
+            "threshold": 11,
+            "union_bound_at_least_one": 0.22155420634666284
+          },
+          "ge_9_majority": {
+            "B": 16,
+            "K_byzantine": 338,
+            "M": 64,
+            "N": 1024,
+            "f": 0.33,
+            "indep_approx_at_least_one": 0.9499926307224366,
+            "mc_at_least_one": 0.96855,
+            "p_single_cluster": 0.04572750490182095,
+            "threshold": 9,
+            "union_bound_at_least_one": 1.0
+          }
+        },
+        "5%": {
+          "ge_11_bft": {
+            "B": 16,
+            "K_byzantine": 51,
+            "M": 64,
+            "N": 1024,
+            "f": 0.05,
+            "indep_approx_at_least_one": 3.5925751262766425e-10,
+            "mc_at_least_one": 0.0,
+            "p_single_cluster": 5.613421828962408e-12,
+            "threshold": 11,
+            "union_bound_at_least_one": 3.5925899705359414e-10
+          },
+          "ge_9_majority": {
+            "B": 16,
+            "K_byzantine": 51,
+            "M": 64,
+            "N": 1024,
+            "f": 0.05,
+            "indep_approx_at_least_one": 5.183583154932947e-07,
+            "mc_at_least_one": 0.0,
+            "p_single_cluster": 8.099350767364763e-09,
+            "threshold": 9,
+            "union_bound_at_least_one": 5.183584491113448e-07
+          }
+        }
+      },
+      "mitigated_B16_dual_tree_r2": {
+        "10%": {
+          "ge_11_any_of_64_union": 1.727567753791026e-14,
+          "ge_11_single_shard_dual": 2.699324615298478e-16,
+          "ge_9_any_of_64_union": 1.2145449032109895e-09,
+          "ge_9_single_shard_dual": 1.8977264112671712e-11
+        },
+        "20%": {
+          "ge_11_any_of_64_union": 4.911904681474871e-08,
+          "ge_11_single_shard_dual": 7.674851064804486e-10,
+          "ge_9_any_of_64_union": 0.00011739955543341463,
+          "ge_9_single_shard_dual": 1.8343680536471035e-06
+        },
+        "33%": {
+          "ge_11_any_of_64_union": 0.0007669729117171821,
+          "ge_11_single_shard_dual": 1.198395174558097e-05,
+          "ge_9_any_of_64_union": 0.13382430109094778,
+          "ge_9_single_shard_dual": 0.002091004704546059
+        },
+        "5%": {
+          "ge_11_any_of_64_union": 2.016672296311787e-21,
+          "ge_11_single_shard_dual": 3.151050462987167e-23,
+          "ge_9_any_of_64_union": 4.198366902579979e-15,
+          "ge_9_single_shard_dual": 6.559948285281218e-17
+        }
+      },
+      "mitigated_B32_vrf_overlap": {
+        "10%": {
+          "ge_17_r1_union": 1.3488507524605072e-08,
+          "ge_17_r2_union": 5.685619851291489e-18,
+          "ge_22_r1_union": 9.305747562937244e-15,
+          "ge_22_r2_union": 2.706154303284764e-30
+        },
+        "20%": {
+          "ge_17_r1_union": 0.0007564386429013938,
+          "ge_17_r2_union": 1.78812318898282e-08,
+          "ge_22_r1_union": 5.034642106911512e-08,
+          "ge_22_r2_union": 7.921131607714497e-17
+        },
+        "33%": {
+          "ge_17_r1_union": 0.4319192150940813,
+          "ge_17_r2_union": 0.005829819011483978,
+          "ge_22_r1_union": 0.000912282214333552,
+          "ge_22_r2_union": 2.600808870591653e-08
+        },
+        "5%": {
+          "ge_17_r1_union": 4.453967902274516e-14,
+          "ge_17_r2_union": 6.199321898278642e-29,
+          "ge_22_r1_union": 2.0348583564847378e-22,
+          "ge_22_r2_union": 1.2939526659236777e-45
+        }
+      }
+    },
+    "attack_4_5adic_lattice_grinding": {
+      "attack_4a_unit_forgeries": {
+        "pass_bt_parent_check": 0,
+        "pass_norm_and_mod2": 1,
+        "pass_norm_and_mod4": 0,
+        "pass_norm_only": 13,
+        "total_tested": 13
+      },
+      "attack_4b_signed_permutations": {
+        "pass_bt_any_branch": 47,
+        "pass_bt_parent_check": 0,
+        "pass_norm_and_mod2": 95,
+        "pass_norm_and_mod4": 47,
+        "pass_norm_only": 383,
+        "total_tested": 383
+      },
+      "attack_4c_nonprimitive_backtrack": {
+        "forged_q": [
+          25,
+          100,
+          -70,
+          10
+        ],
+        "pass_bt_parent_check": 0,
+        "pass_norm_and_mod4": 1,
+        "pass_norm_only": 1
+      },
+      "authentic_parent": [
+        -23,
+        24,
+        -24,
+        -38
+      ],
+      "authentic_q": [
+        -71,
+        -22,
+        -100,
+        10
+      ],
+      "canonical_bt_vertices": 18750,
+      "depth": 6,
+      "jacobi_r4_total": 156248,
+      "norm_5_to_L": 15625,
+      "primitive_count": 150000,
+      "sibling_branches_closed_by_mac": 4
+    }
+  },
+  "audit_title": "I*-Mesh v1.0 Adversarial Red-Team Cryptographic & Protocol Attack Audit",
+  "receipt_payload_sha256": "531e5f8dbbe61c1257e148d582626012fd37b2baf060b1e9cacecd5651b57e45",
+  "runtime_seconds": 6.09,
+  "script_path": "/tmp/istar_mesh_v1/redteam/redteam_istar_mesh.py",
+  "script_sha256": "693b062f182e7f45551b585cec14a0ea08cd9072466b862dbf51b6165ed6e207",
+  "timestamp_utc": "2026-12-13T02:44:23.053598+00:00"
+}

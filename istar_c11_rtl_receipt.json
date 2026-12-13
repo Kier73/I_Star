@@ -1,0 +1,20 @@
+{
+  "c11_barrington_mmu_32_of_32_passed": true,
+  "c11_bench_100m_serial_mul_ns": 261217682,
+  "c11_bench_1m_mmu_eval_ns": 178810487,
+  "c11_compiler": "gcc -O3 -std=c11 -Wall -Wextra -Werror",
+  "c11_l1_table_bytes": 16384,
+  "c11_mops_per_sec_ppm": 382822477,
+  "c11_ns_per_mmu_eval_ppm": 178810487,
+  "c11_ns_per_mul_ppm": 2612177,
+  "c11_py_exhaustive_128_inv_parity": true,
+  "c11_py_exhaustive_16384_mul_parity": true,
+  "c11_reversible_100k_rollback_exact": true,
+  "c11_warnings": 0,
+  "canonical_table_sha256": "90e3d2062e8bed34f9b32c707e441c18a86d996e246a71238041dc9095a8183f",
+  "receipt_sha256": "5684c413efeab0773107ba765079d275aed5f713c3bc4683d8c9212a3d27f7f3",
+  "schema": "istar.c11_rtl_verification.v1",
+  "verilog_rom_bits": 115584,
+  "verilog_rom_sha256_matches_canonical": true,
+  "verilog_simulator_available_in_container": false
+}

@@ -1,0 +1,151 @@
+{
+  "sha256_script": "4209349034fd88a750898a1d85e6246a0a2d2ea93a415ec49d64e8e0a7d0ee51",
+  "sha256_receipt_body": "d3d79f87e10f1f76a3ff7cc4ab103c6f3ac20d2f0c9307e550243a8b36df13c5",
+  "results": {
+    "suite": "I*-Mesh v1.0 \u2014 Dragon 1 Formal Mathematical Verification Suite",
+    "all_theorems_passed": true,
+    "runtime_seconds": 13.272,
+    "group_algebra": {
+      "group": "Binary Icosahedral Group I* (2I ~= SL(2,5))",
+      "order": 120,
+      "product_group": "(I*)^8",
+      "product_group_order": "120^8 = 429,981,696,000,000,000",
+      "center_order": 2,
+      "conjugacy_class_count": 9,
+      "conjugacy_class_sizes": [
+        1,
+        1,
+        12,
+        12,
+        12,
+        12,
+        20,
+        20,
+        30
+      ],
+      "associativity_triples_verified": 1728000
+    },
+    "bruhat_tits_5adic_encoding": {
+      "generators": {
+        "g0": "1 + 2i",
+        "g1": "1 + 2k",
+        "norm": 5
+      },
+      "max_depth_checked": 12,
+      "total_words_checked": 8190,
+      "unique_vertices": 8190,
+      "collisions": 0,
+      "injective": true
+    },
+    "theorem_1_strong_eventual_consistency": {
+      "n_dags": 1000,
+      "perms_per_dag": 10,
+      "total_runs": 10000,
+      "event_count_range": [
+        16,
+        128
+      ],
+      "avg_events_per_dag": 73.09,
+      "max_concurrent_tips_observed": 36,
+      "sheaf_holonomy_converged_dags": 1000,
+      "canon_holonomy_converged_dags": 1000,
+      "causal_5adic_state_converged_dags": 1000,
+      "bit_exact_converged_runs": 10000,
+      "convergence_rate_pct": 100.0,
+      "naive_nonabelian_diverged_dags": 1000,
+      "naive_nonabelian_divergence_rate_pct": 100.0,
+      "passed": true
+    },
+    "theorem_2_causal_swap_detection": {
+      "n_trials": 10000,
+      "group_order": 120,
+      "center_order": 2,
+      "conjugacy_class_count": 9,
+      "conjugacy_class_sizes": [
+        1,
+        1,
+        12,
+        12,
+        12,
+        12,
+        20,
+        20,
+        30
+      ],
+      "exact_theoretical_full_I_star": {
+        "total_pairs": 14400,
+        "commuting_pairs": 1080,
+        "non_commuting_pairs": 13320,
+        "single_lane_noncomm_fraction": "37/40",
+        "single_lane_noncomm_pct": 92.5,
+        "single_lane_comm_fraction": "3/40",
+        "eight_lane_collision_fraction": "6561/6553600000000",
+        "eight_lane_collision_prob": 1.001129150390625e-09,
+        "eight_lane_detection_pct": 99.99999989988709
+      },
+      "exact_theoretical_non_central": {
+        "total_pairs": 13924,
+        "commuting_pairs": 604,
+        "non_commuting_pairs": 13320,
+        "single_lane_noncomm_fraction": "3330/3481",
+        "single_lane_noncomm_pct": 95.662166,
+        "single_lane_comm_fraction": "151/3481",
+        "eight_lane_collision_fraction": "270281038127131201/21559177407076402401757871041",
+        "eight_lane_collision_prob": 1.2536704579387915e-11,
+        "eight_lane_detection_pct": 99.99999999874633
+      },
+      "empirical_10000_trials_non_central": {
+        "abelian_crdt_sum_detected": 0,
+        "abelian_crdt_xor_detected": 0,
+        "abelian_crdt_detection_pct": 0.0,
+        "single_lane_I_star_detected": 9587,
+        "single_lane_I_star_detection_pct": 95.87,
+        "eight_lane_I_star_8_detected": 10000,
+        "eight_lane_I_star_8_detection_pct": 100.0,
+        "avg_noncommuting_lanes_per_swap": 7.6522
+      },
+      "passed": true
+    },
+    "theorem_3_cech_h1_byzantine_obstruction": {
+      "trials_per_mesh": 1000,
+      "total_equivocation_trials": 2000,
+      "meshes": {
+        "mesh_64": {
+          "n_nodes": 64,
+          "n_overlap_edges": 192,
+          "n_triangles": 128,
+          "honest_h1_nontrivial_triangles": 0,
+          "honest_h1_trivial": true,
+          "equivocation_trials": 1000,
+          "h1_obstruction_detected": 1000,
+          "exact_two_incident_triangles_flagged": 1000,
+          "exact_faulty_edge_localized": 1000,
+          "localization_accuracy_pct": 100.0,
+          "tree_depth_log8_2N": 3,
+          "log8_N": 2.0,
+          "mean_tree_node_queries": 28.87,
+          "max_tree_node_queries": 41,
+          "passed": true
+        },
+        "mesh_1024": {
+          "n_nodes": 1024,
+          "n_overlap_edges": 3072,
+          "n_triangles": 2048,
+          "honest_h1_nontrivial_triangles": 0,
+          "honest_h1_trivial": true,
+          "equivocation_trials": 1000,
+          "h1_obstruction_detected": 1000,
+          "exact_two_incident_triangles_flagged": 1000,
+          "exact_faulty_edge_localized": 1000,
+          "localization_accuracy_pct": 100.0,
+          "tree_depth_log8_2N": 4,
+          "log8_N": 3.3333,
+          "mean_tree_node_queries": 39.36,
+          "max_tree_node_queries": 57,
+          "passed": true
+        }
+      },
+      "passed": true
+    }
+  }
+}

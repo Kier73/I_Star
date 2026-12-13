@@ -1,0 +1,87 @@
+{
+  "all_gates_passed": true,
+  "barrington_mmu_policy": {
+    "ast_depth": 4,
+    "compiled_istar_word_len": 88,
+    "depth_guard_depth6_refused": true,
+    "exhaustive_truth_cases_passed": 32,
+    "num_vars": 5
+  },
+  "elapsed_ms": 283,
+  "receipt_sha256": "e491bb81b0d58420b5226f0715741ad1c1f5baf737d6d716b613633a6bdf15a4",
+  "reversible_10k_rollback_exact": true,
+  "rv32_absorption_scenarios": {
+    "confused_deputy_syscall_swap": {
+      "committed": false,
+      "committed_out_word": 0,
+      "expected_holonomy": 57,
+      "final_holonomy": 0,
+      "result_a0": 286330642,
+      "steps": 35,
+      "syscalls_seen": [
+        2,
+        1,
+        3
+      ],
+      "trap_code": 122,
+      "trap_name": "TRAP_HOLONOMY_MISMATCH",
+      "undo_log_len": 3
+    },
+    "legitimate_binary": {
+      "committed": true,
+      "committed_out_word": 286330642,
+      "expected_holonomy": 57,
+      "final_holonomy": 57,
+      "result_a0": 286330642,
+      "steps": 35,
+      "syscalls_seen": [
+        1,
+        2,
+        3
+      ],
+      "trap_code": 0,
+      "trap_name": "OK",
+      "undo_log_len": 3
+    },
+    "mmu_ro_write_violation": {
+      "committed": false,
+      "committed_out_word": 0,
+      "expected_holonomy": 57,
+      "final_holonomy": 0,
+      "result_a0": 286330642,
+      "steps": 29,
+      "syscalls_seen": [],
+      "trap_code": 123,
+      "trap_name": "TRAP_POLICY_DENIED",
+      "undo_log_len": 0
+    },
+    "oob_trap_injection": {
+      "committed": false,
+      "committed_out_word": 0,
+      "expected_holonomy": 57,
+      "final_holonomy": 127,
+      "result_a0": 0,
+      "steps": 0,
+      "syscalls_seen": [],
+      "trap_code": 127,
+      "trap_name": "TRAP_TAMPER",
+      "undo_log_len": 0
+    },
+    "spinor_ring_spoof": {
+      "committed": false,
+      "committed_out_word": 0,
+      "expected_holonomy": 57,
+      "final_holonomy": 0,
+      "result_a0": 286330642,
+      "steps": 31,
+      "syscalls_seen": [
+        1
+      ],
+      "trap_code": 124,
+      "trap_name": "TRAP_RING_VIOLATION",
+      "undo_log_len": 0
+    }
+  },
+  "schema": "istar.subos_prototype_verification.v1",
+  "table_sha256": "90e3d2062e8bed34f9b32c707e441c18a86d996e246a71238041dc9095a8183f"
+}

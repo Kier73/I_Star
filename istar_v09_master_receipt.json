@@ -1,0 +1,136 @@
+{
+  "release": "I* Sub-OS & KR-HQM v0.9.0",
+  "timestamp_local": "2026-12-12T21:22:00-05:00",
+  "archive": "istar_subos_kr_hqm_v0.9.0_suite.zip",
+  "archive_bytes": 228171,
+  "archive_sha256": "271dc67756cc9960b1f8ef07af58fa983cc300307fcacbcdf383b302e8ff6015",
+  "file_count": 30,
+  "exit_gates": {
+    "track1_ct_simd": "PASS (1.58 ns/op AVX-512 VBMI, 4.28 ns/op AVX2, 16384/16384 parity, dudect t=0.553)",
+    "track2_dual_metric": "PASS (100.00% at N=1024 & N=4096 sigma=0.05, 0.00% false commits across 22,500 trials, 0.57 ms at N=1024)",
+    "track3_kr_hqm_v09": "PASS (4/4 valid certified, 2/2 non-associative fail-closed with counterexamples; Protobuf 7.98 GB/s 35.72x; Framed HTTP 206 OOO 2.96-3.30 GB/s, 7/7 torture parity)",
+    "track4_hw_kernel_formal": "PASS_LOCAL (16384/16384 + 64000 8-lane RTL sim; Yosys ECP5 541 cells & Xilinx xc7 668 cells / 28 RAMB18E1; clang BPF ELF 0 warnings + live seccomp EPERM enforcement; Lean 4 zero-sorry spine ready for lake build)"
+  },
+  "files": {
+    "istar_v0.9.0/track1_ct_simd/gen_istar_table.py": {
+      "bytes": 7086,
+      "sha256": "01c32810b90057bd5c22582c38de8e2d90f4bd85b12f93eea846b82b7a27e9fc"
+    },
+    "istar_v0.9.0/track1_ct_simd/istar_tables.h": {
+      "bytes": 56778,
+      "sha256": "967acb74cd345aa5537fdc0c5f296e2fdd8edcbf9bb29fe80b945414c5c759c9"
+    },
+    "istar_v0.9.0/track1_ct_simd/istar_ct_simd.c": {
+      "bytes": 23200,
+      "sha256": "d345abedb20e360e74f959443072fca00e227a0d728cdd76aa8663121fba8209"
+    },
+    "istar_v0.9.0/track1_ct_simd/istar_ct_simd_v2.c": {
+      "bytes": 16230,
+      "sha256": "e3420ea4bdb249bcc62fb184c06b9cadfa6a02a5f255af8f4f51917804de8600"
+    },
+    "istar_v0.9.0/track1_ct_simd/track1_ct_simd_receipt.json": {
+      "bytes": 1607,
+      "sha256": "8771393afde4d9c5e62fbc2a79845f000aafac03d81fcb194da67b8782ce5e30"
+    },
+    "istar_v0.9.0/track2_dual_metric/dual_metric_holonomy_v09.py": {
+      "bytes": 40763,
+      "sha256": "9fbac450895e169132145ea57ee78de47c30692523c6776329a37d66b2a935b1"
+    },
+    "istar_v0.9.0/track2_dual_metric/track2_dual_metric_receipt.json": {
+      "bytes": 13287,
+      "sha256": "3f38e3884adad4eb5a3957101d6b30f1e2cd1319cf2ecb0c59e86f3dbb8cf875"
+    },
+    "istar_v0.9.0/track3_kr_hqm_v09/kr_hqm_verify.py": {
+      "bytes": 28895,
+      "sha256": "9464e5a97c7efd75f9b9af45fce492d2e1994aab802452947309ad5c676f9471"
+    },
+    "istar_v0.9.0/track3_kr_hqm_v09/kr_hqm_certificates.json": {
+      "bytes": 8272,
+      "sha256": "f1cd3aafab70290d26adba9857d2d9de0bbfed434edb1d82a85fd83dfdab37d4"
+    },
+    "istar_v0.9.0/track3_kr_hqm_v09/istar_table.h": {
+      "bytes": 45410,
+      "sha256": "ace2502ccd0fd6b7bf90bff9bbb3b7cc08dd00e4effcc9e3847b830fad46dc64"
+    },
+    "istar_v0.9.0/track3_kr_hqm_v09/kr_hqm_v09_proto.c": {
+      "bytes": 43031,
+      "sha256": "714a3b1810c7b541fcc32739e517b619a210b0349d9e1223ec1ede4186e72556"
+    },
+    "istar_v0.9.0/track3_kr_hqm_v09/proto_bench_results.json": {
+      "bytes": 2946,
+      "sha256": "6cec05ef9d3c95383b71c4421adbc119e93c5bd24aaf44b68b5292371ac90191"
+    },
+    "istar_v0.9.0/track3_kr_hqm_v09/track3_kr_hqm_v09_receipt.json": {
+      "bytes": 7176,
+      "sha256": "d84c5b8ec66742502ff59806198b06be42a527d9d20c45fc12ce9f6977703a5e"
+    },
+    "istar_v0.9.0/track4_hw_kernel_formal/gen_istar_canonical.py": {
+      "bytes": 8472,
+      "sha256": "a82216e910c067a994a966f34ae590b02c312d0248abd60db4e584b9df17a6a1"
+    },
+    "istar_v0.9.0/track4_hw_kernel_formal/istar_cayley_128x128.hex": {
+      "bytes": 49152,
+      "sha256": "16141404ec8304c799f42cfdc973703e7c2f0ce2b4588f8eeee8a4d4155ac7d2"
+    },
+    "istar_v0.9.0/track4_hw_kernel_formal/istar_cayley_table.h": {
+      "bytes": 83575,
+      "sha256": "cf9696f45183e2ffb858921ebd860620df3e1563732076cc100b047662e5aec9"
+    },
+    "istar_v0.9.0/track4_hw_kernel_formal/istar_ct_alu.v": {
+      "bytes": 5569,
+      "sha256": "89f79a1e02ed7ae444907a24b95cf222d8f22878630915419dbaaa62fcaf6616"
+    },
+    "istar_v0.9.0/track4_hw_kernel_formal/istar_axi_wrapper.v": {
+      "bytes": 9032,
+      "sha256": "1cbc3a8c9e21d175f4fb29df5ad054a7361e3ab56fdeb3ea33381987f97ace80"
+    },
+    "istar_v0.9.0/track4_hw_kernel_formal/tb_istar_ct_alu.v": {
+      "bytes": 12531,
+      "sha256": "93cd28e4694a4ce055ae6d2f9945b7be63b5adadf2010e8b29a9a5dfbd9475e7"
+    },
+    "istar_v0.9.0/track4_hw_kernel_formal/synth_ecp5_lane.log": {
+      "bytes": 53459,
+      "sha256": "ca0460ef610ba99e4b734a68056b6909bd5a73a818eb7893413f0c2b009778ba"
+    },
+    "istar_v0.9.0/track4_hw_kernel_formal/synth_ecp5_alu.log": {
+      "bytes": 82486,
+      "sha256": "460e0f7c96a897fc97165c1ca03795829ce5349a44ed5759bacdb428bff296d2"
+    },
+    "istar_v0.9.0/track4_hw_kernel_formal/synth_ecp5_axi.log": {
+      "bytes": 149488,
+      "sha256": "f11e01cbe9e9e727e13de5fde3565e246c938675ceca1704bebf7b89df36c265"
+    },
+    "istar_v0.9.0/track4_hw_kernel_formal/synth_xilinx_lane.log": {
+      "bytes": 96052,
+      "sha256": "9dabd9a95f4e8b69ac3d9c1e369deba698e2f8d8c9909361ed14b599a375e99d"
+    },
+    "istar_v0.9.0/track4_hw_kernel_formal/synth_xilinx_alu.log": {
+      "bytes": 121386,
+      "sha256": "cef313eeb0cfa3eac50a400cf50e132d6d26289d339882227509e8346d9e0dfe"
+    },
+    "istar_v0.9.0/track4_hw_kernel_formal/synth_xilinx_axi.log": {
+      "bytes": 163713,
+      "sha256": "6513b86c78cd3e5a6a6cfc038a8c2909a7fcc44a1cdd4fb2e8c0d6c6f0ef36b6"
+    },
+    "istar_v0.9.0/track4_hw_kernel_formal/istar_lsm_v09.bpf.c": {
+      "bytes": 8894,
+      "sha256": "04db18cb8f6b66023abf44ac1f37845a9db1b7f76df16882f4183dc21ad64126"
+    },
+    "istar_v0.9.0/track4_hw_kernel_formal/istar_lsm_v09.bpf.o": {
+      "bytes": 25128,
+      "sha256": "3f987eeae8368b81e266e16796e068d3a544ee6cd244dfc89502d003f6249282"
+    },
+    "istar_v0.9.0/track4_hw_kernel_formal/istar_seccomp_v09.c": {
+      "bytes": 6676,
+      "sha256": "af3d182dc7b3d7f81f50ff077845bb8176583f8ef1987be292b5b061c656603d"
+    },
+    "istar_v0.9.0/track4_hw_kernel_formal/IStarCanonical.lean": {
+      "bytes": 18289,
+      "sha256": "8d1fb7b9283dffa72ed7d03ae62f13ed9992291a72c0f09fca79032021e84201"
+    },
+    "istar_v0.9.0/track4_hw_kernel_formal/track4_hw_kernel_formal_receipt.json": {
+      "bytes": 6918,
+      "sha256": "9201241afe06bd78ff0ccf1e0beb5b79fdf69435af705fa14512e595aaa927cf"
+    }
+  }
+}

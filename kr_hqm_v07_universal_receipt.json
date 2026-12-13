@@ -1,0 +1,301 @@
+{
+  "all_v07_gates_passed": true,
+  "canonical_table_sha256": "90e3d2062e8bed34f9b32c707e441c18a86d996e246a71238041dc9095a8183f",
+  "compiler_targets": {
+    "native_avx2": "gcc -O3 -std=c11 -Wall -Wextra -Werror -fopenmp -march=native -mavx2 -mpclmul -DKR_TARGET_NATIVE_AVX2=1",
+    "portable_vec": "gcc -O3 -std=c11 -Wall -Wextra -Werror -fopenmp -march=native -DKR_TARGET_PORTABLE_VEC=1",
+    "scalar": "gcc -O3 -std=c11 -Wall -Wextra -Werror -fopenmp -mno-avx2 -mno-avx -mno-ssse3 -mno-pclmul -DKR_TARGET_SCALAR=1"
+  },
+  "elapsed_ms": 41292,
+  "matrix_a_cross_language": {
+    "json_minimal_states": 4,
+    "json_py_c99_llvm_identical": true,
+    "json_stage2_accel": "STAGE2_ESC_PARITY",
+    "purity_refusals_passed": 4
+  },
+  "matrix_b_3target_64mb": {
+    "R1_UTF8_RFC3629": {
+      "bytes": 67108864,
+      "idio_c_ns": 99440662,
+      "minimal_states": 9,
+      "n_classes": 12,
+      "source": "Python_AST",
+      "stage2_accel": "STAGE2_SELFLOOP_SKIP",
+      "targets": {
+        "native_avx2": {
+          "exact": true,
+          "gbps_ppm": 6017508,
+          "par_ns": 11152269,
+          "ser_dfa_ns": 96832610,
+          "speedup_vs_dfa_ppm": 8682772,
+          "speedup_vs_idio_ppm": 8916631,
+          "zero_x86_intrinsics": false
+        },
+        "portable_vec": {
+          "exact": true,
+          "gbps_ppm": 5110432,
+          "par_ns": 13131739,
+          "ser_dfa_ns": 105720799,
+          "speedup_vs_dfa_ppm": 8050784,
+          "speedup_vs_idio_ppm": 7572543,
+          "zero_x86_intrinsics": true
+        },
+        "scalar": {
+          "exact": true,
+          "gbps_ppm": 3796243,
+          "par_ns": 17677706,
+          "ser_dfa_ns": 106419460,
+          "speedup_vs_dfa_ppm": 6019981,
+          "speedup_vs_idio_ppm": 5625202,
+          "zero_x86_intrinsics": true
+        }
+      },
+      "trap_zero_enabled": true
+    },
+    "R2_CSV_C99": {
+      "bytes": 67108864,
+      "idio_c_ns": 154100853,
+      "minimal_states": 4,
+      "n_classes": 4,
+      "source": "C99_Verbatim",
+      "stage2_accel": "STAGE2_QUOTE_PARITY",
+      "targets": {
+        "native_avx2": {
+          "exact": true,
+          "gbps_ppm": 17859041,
+          "par_ns": 3757697,
+          "ser_dfa_ns": 211379481,
+          "speedup_vs_dfa_ppm": 56252402,
+          "speedup_vs_idio_ppm": 41009388,
+          "zero_x86_intrinsics": false
+        },
+        "portable_vec": {
+          "exact": true,
+          "gbps_ppm": 6827895,
+          "par_ns": 9828632,
+          "ser_dfa_ns": 232808966,
+          "speedup_vs_dfa_ppm": 23686813,
+          "speedup_vs_idio_ppm": 15678769,
+          "zero_x86_intrinsics": true
+        },
+        "scalar": {
+          "exact": true,
+          "gbps_ppm": 5467656,
+          "par_ns": 12273790,
+          "ser_dfa_ns": 243693047,
+          "speedup_vs_dfa_ppm": 19854751,
+          "speedup_vs_idio_ppm": 12555279,
+          "zero_x86_intrinsics": true
+        }
+      },
+      "trap_zero_enabled": false
+    },
+    "R3_JSON_LLVM": {
+      "bytes": 67108864,
+      "idio_c_ns": 144044987,
+      "minimal_states": 4,
+      "n_classes": 4,
+      "source": "LLVM_IR_SSA",
+      "stage2_accel": "STAGE2_ESC_PARITY",
+      "targets": {
+        "native_avx2": {
+          "exact": true,
+          "gbps_ppm": 18802130,
+          "par_ns": 3569216,
+          "ser_dfa_ns": 200106520,
+          "speedup_vs_dfa_ppm": 56064559,
+          "speedup_vs_idio_ppm": 40357599,
+          "zero_x86_intrinsics": false
+        },
+        "portable_vec": {
+          "exact": true,
+          "gbps_ppm": 9664754,
+          "par_ns": 6943670,
+          "ser_dfa_ns": 201354121,
+          "speedup_vs_dfa_ppm": 28998227,
+          "speedup_vs_idio_ppm": 20744792,
+          "zero_x86_intrinsics": true
+        },
+        "scalar": {
+          "exact": true,
+          "gbps_ppm": 4066584,
+          "par_ns": 16502516,
+          "ser_dfa_ns": 227584492,
+          "speedup_vs_dfa_ppm": 13790897,
+          "speedup_vs_idio_ppm": 8728668,
+          "zero_x86_intrinsics": true
+        }
+      },
+      "trap_zero_enabled": false
+    },
+    "R4_HTTP11_C99": {
+      "bytes": 67108656,
+      "idio_c_ns": 74097102,
+      "minimal_states": 20,
+      "n_classes": 14,
+      "source": "C99_Verbatim",
+      "stage2_accel": "STAGE2_SELFLOOP_SKIP",
+      "targets": {
+        "native_avx2": {
+          "exact": true,
+          "gbps_ppm": 3345987,
+          "par_ns": 20056458,
+          "ser_dfa_ns": 216864244,
+          "speedup_vs_dfa_ppm": 10812689,
+          "speedup_vs_idio_ppm": 3694426,
+          "zero_x86_intrinsics": false
+        },
+        "portable_vec": {
+          "exact": true,
+          "gbps_ppm": 1044861,
+          "par_ns": 64227373,
+          "ser_dfa_ns": 202966175,
+          "speedup_vs_dfa_ppm": 3160120,
+          "speedup_vs_idio_ppm": 1153669,
+          "zero_x86_intrinsics": true
+        },
+        "scalar": {
+          "exact": true,
+          "gbps_ppm": 5756858,
+          "par_ns": 11657167,
+          "ser_dfa_ns": 221327609,
+          "speedup_vs_dfa_ppm": 18986398,
+          "speedup_vs_idio_ppm": 6356356,
+          "zero_x86_intrinsics": true
+        }
+      },
+      "trap_zero_enabled": true
+    },
+    "R5_REGEX_DFA": {
+      "bytes": 67108864,
+      "idio_c_ns": 0,
+      "minimal_states": 43,
+      "n_classes": 26,
+      "source": "Thompson_DFA",
+      "stage2_accel": "STAGE2_TRIGGER_SKIP",
+      "targets": {
+        "native_avx2": {
+          "exact": true,
+          "gbps_ppm": 4234987,
+          "par_ns": 15846296,
+          "ser_dfa_ns": 206884206,
+          "speedup_vs_dfa_ppm": 13055682,
+          "speedup_vs_idio_ppm": 0,
+          "zero_x86_intrinsics": false
+        },
+        "portable_vec": {
+          "exact": true,
+          "gbps_ppm": 4137257,
+          "par_ns": 16220617,
+          "ser_dfa_ns": 199525647,
+          "speedup_vs_dfa_ppm": 12300743,
+          "speedup_vs_idio_ppm": 0,
+          "zero_x86_intrinsics": true
+        },
+        "scalar": {
+          "exact": true,
+          "gbps_ppm": 2627915,
+          "par_ns": 25536923,
+          "ser_dfa_ns": 217934698,
+          "speedup_vs_dfa_ppm": 8534102,
+          "speedup_vs_idio_ppm": 0,
+          "zero_x86_intrinsics": true
+        }
+      },
+      "trap_zero_enabled": false
+    }
+  },
+  "matrix_c_refactored_algos": {
+    "A1_adler32_mat2_zero_simd": {
+      "adler32_val": 1546545366,
+      "bytes": 67108864,
+      "discovered_tier": "TIER1S_ADLER32_MAT2",
+      "exact": true,
+      "gbps_ppm": 7858279,
+      "monoid_par_ns": 8539893,
+      "naive_serial_ns": 233701271,
+      "speedup_vs_naive_ppm": 27365831,
+      "speedup_vs_zlib_ppm": 7168895,
+      "zero_simd": true,
+      "zlib_serial_ns": 61221598
+    },
+    "A2_kadane_tropical4_zero_simd": {
+      "bytes": 67108864,
+      "discovered_tier": "TIER1S_TROPICAL_I64",
+      "exact": true,
+      "gbps_ppm": 5074754,
+      "max_subarray": 5767,
+      "monoid_par_ns": 13224063,
+      "serial_ns": 82901112,
+      "speedup_ppm": 6268959,
+      "zero_simd": true
+    },
+    "A3_unbounded_dyck1_json": {
+      "bytes": 67108864,
+      "depth_1m_verified": true,
+      "serial_ns": 282052948,
+      "targets": {
+        "native_avx2": {
+          "gbps_ppm": 968996,
+          "par_ns": 69256052,
+          "speedup_ppm": 4072611
+        },
+        "portable_vec": {
+          "gbps_ppm": 953050,
+          "par_ns": 70414817,
+          "speedup_ppm": 4005591
+        },
+        "scalar": {
+          "gbps_ppm": 874579,
+          "par_ns": 76732743,
+          "speedup_ppm": 3675783
+        }
+      },
+      "underflow_delta0_caught": true
+    },
+    "A4_affine_u64_zero_simd": {
+      "bytes": 67108864,
+      "collapse_100k_monoid_ns": 480,
+      "collapse_100k_serial_ns": 9626248,
+      "collapse_1b_64gb_ns": 440,
+      "discovered_tier": "TIER1S_AFFINE_U64",
+      "exact": true,
+      "gbps_ppm": 4517999,
+      "monoid_par_ns": 14853668,
+      "serial_ns": 97720789,
+      "speedup_ppm": 6578900,
+      "zero_simd": true
+    },
+    "A5_dyck2_spin4_holonomy": {
+      "abelian_caught": 0,
+      "arx64_refused_tier": "TIER4_STATE_BOUND_REFUSED",
+      "bytes": 67108864,
+      "crossed_swap_trials": 1000,
+      "k10_single_istar_collides_spin4_catches": true,
+      "k30_spin4_kernel_collision_proved": true,
+      "single_istar_caught": 1000,
+      "spin4_caught": 1000,
+      "targets": {
+        "native_avx2": {
+          "gbps_ppm": 987544,
+          "par_ns": 67955319
+        },
+        "portable_vec": {
+          "gbps_ppm": 783369,
+          "par_ns": 85666940
+        },
+        "scalar": {
+          "gbps_ppm": 2351659,
+          "par_ns": 28536819
+        }
+      }
+    }
+  },
+  "matrix_d_torture_and_regression": {
+    "trap_zero_and_3target_chaos_tests_passed": 30,
+    "v04_regression_receipt_sha256": "46622d2d4992c722720a1179de789b78efe718a9388089c42e54633885811c37"
+  },
+  "receipt_sha256": "5a8336752adee9b056f7def520f5d70f315a34f45e350e2d6f9025b5696c6a62",
+  "schema": "istar.kr_hqm_universal_v07.v1",
+  "warnings": 0
+}

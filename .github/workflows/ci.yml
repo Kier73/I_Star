@@ -1,0 +1,23 @@
+name: I_Star CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Python conformance & standalone cryptographic auditor
+        run: python3 -m unittest discover -s tests -v
+      - name: Build & verify zero-warning C11 I* ALU tests
+        run: |
+          gcc -O3 -std=c11 -Wall -Wextra -Werror \
+              istar-subos/c11/istar_alu.c istar-subos/tests/test_istar_c11.c \
+              -Iistar-subos/c11 -o /tmp/test_istar_c11
+          /tmp/test_istar_c11

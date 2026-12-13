@@ -1,0 +1,118 @@
+{
+  "canonical_table_sha256": "90e3d2062e8bed34f9b32c707e441c18a86d996e246a71238041dc9095a8183f",
+  "compiler": "gcc -O3 -std=c11 -Wall -Wextra -Werror -fopenmp -march=native -mssse3",
+  "expA_spatial_cone_bundler": {
+    "ipc_multiring_10var": {
+      "exact": true,
+      "hybrid_v02_ops": 102,
+      "kr_ns_ppm": 24170000,
+      "kr_ops": 12,
+      "native_ns_ppm": 4660000
+    },
+    "majority_9var": {
+      "exact": true,
+      "kr_ns_ppm": 23320000,
+      "kr_ops": 10,
+      "native_ns_ppm": 5480000
+    },
+    "mmu_5var": {
+      "barr_v02_ops": 88,
+      "exact": true,
+      "kr_ns_ppm": 12810000,
+      "kr_ops": 6,
+      "native_ns_ppm": 3340000
+    },
+    "posix_cap_8var": {
+      "barr_v02_ops": 164,
+      "exact": true,
+      "kr_ns_ppm": 21230000,
+      "kr_ops": 11,
+      "native_ns_ppm": 3930000
+    },
+    "sbox_6x16": {
+      "exact": true,
+      "kr_ns_ppm": 15060000,
+      "kr_ops": 7,
+      "native_ns_ppm": 28650000,
+      "speedup_vs_native_ppm": 1902390
+    },
+    "sbox_6x8": {
+      "exact": true,
+      "kr_ns_ppm": 14850000,
+      "kr_ops": 7,
+      "native_ns_ppm": 14230000
+    }
+  },
+  "expB_temporal_parallel_prefix": {
+    "B1_kr_istar_120_16M": {
+      "exact_16m_match": true,
+      "ilp_1core_final_ms_ppm": 13060000,
+      "ilp_1core_speedup_ppm": 2250000,
+      "omp_8core_final_ms_ppm": 4340000,
+      "omp_8core_final_speedup_ppm": 6760000,
+      "omp_8core_full16M_ms_ppm": 10640000,
+      "omp_8core_full16M_speedup_ppm": 2760000,
+      "serial_ms_ppm": 29360000
+    },
+    "B2_kr8_4e16_states_4M": {
+      "exact_4m_match": true,
+      "omp_8core_final_ms_ppm": 33410000,
+      "omp_8core_final_speedup_ppm": 3660000,
+      "omp_8core_full4M_ms_ppm": 43900000,
+      "omp_8core_full4M_speedup_ppm": 2780000,
+      "serial_ms_ppm": 122210000
+    },
+    "B3_unmodified_fsm16_pshufb_16M": {
+      "exact_16m_match": true,
+      "pshufb_1core_final_ms_ppm": 8520000,
+      "pshufb_1core_speedup_vs_switch_ppm": 10250000,
+      "pshufb_8core_final_ms_ppm": 3030000,
+      "pshufb_8core_final_speedup_vs_lut_ppm": 19590000,
+      "pshufb_8core_final_speedup_vs_switch_ppm": 28790000,
+      "pshufb_8core_full16M_ms_ppm": 9780000,
+      "pshufb_8core_full16M_speedup_vs_switch_ppm": 8930000,
+      "serial_fast_lut_ms_ppm": 59440000,
+      "serial_switch_ms_ppm": 87360000
+    },
+    "B4_periodic_loop_collapse": {
+      "blob_pow_1b_iters_64b_steps_ms_ppm": 700,
+      "blob_pow_1m_iters_ms_ppm": 2000,
+      "exact_match_1m": true,
+      "serial_1m_iters_64m_steps_ms_ppm": 253820000,
+      "speedup_1m_iters": 127483
+    }
+  },
+  "expC_auto_discovery_classifier": {
+    "D1_bloated_256_protocol": {
+      "min_q": 9,
+      "raw": 256,
+      "tier": "TIER1A_PSHUFB_16"
+    },
+    "D2_scrambled_240_audit": {
+      "blind_homomorphism_exact": true,
+      "min_q": 120,
+      "raw": 240,
+      "tier": "TIER1B_KR_ISTAR_120"
+    },
+    "D3_chaotic_128_incompressible": {
+      "honest_refusal": true,
+      "min_q": 128,
+      "raw": 128,
+      "tier": "TIER4_PASSTHROUGH_INCOMPRESSIBLE"
+    }
+  },
+  "expD_unified_16m_hybrid_pipeline": {
+    "bit_exact_all_16m": true,
+    "blob_kr_hqm_ns": 29277651,
+    "blob_mpps_ppm": 546490000,
+    "exact_16m_digest_hex": "0x0000005393838c34",
+    "native_mpps_ppm": 31630000,
+    "native_serial_ns": 505918140,
+    "packets": 16000000,
+    "threads": 8,
+    "wall_clock_speedup_ppm": 17280000
+  },
+  "receipt_sha256": "694abfc1d2ea9fb52238a56c9d2499543a949a2143b3161de5bb2d475d704369",
+  "schema": "istar.kr_hqm_blob_optimizer_v03.v1",
+  "warnings": 0
+}

@@ -1,0 +1,25 @@
+name: I* Sub-OS Verification CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  verify-all:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build & EDA tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential iverilog verilator yosys
+      - name: Run C11, Gate 2 (8-lane + 10M Fuzz), Gate 3 (Linux LD_PRELOAD), Python & Zero-Float Audits
+        run: make verify
+      - name: Run Gate 1.4 Real Hardware RTL Lint & Simulation (Verilator + Icarus Verilog)
+        run: |
+          verilator --lint-only -Wall rtl/istar_alu_rtl.v
+          make rtl-sim
+      - name: Run Gate 1.4 Yosys Synthesis Check
+        run: |
+          cd rtl && yosys -p "read_verilog istar_alu_rtl.v; synth -top istar_alu_core; stat"

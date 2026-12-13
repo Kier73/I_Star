@@ -1,0 +1,36 @@
+{
+  "all_exhaustive_passed": true,
+  "canonical_table_sha256": "90e3d2062e8bed34f9b32c707e441c18a86d996e246a71238041dc9095a8183f",
+  "elapsed_ms": 384,
+  "policies": [
+    {
+      "exhaustive_truth_cases_passed": 32,
+      "istar_depth": 4,
+      "istar_word_len": 88,
+      "n_absorbed_z2_wires": 0,
+      "n_vars": 5,
+      "orig_depth": 4,
+      "policy": "mmu_5var"
+    },
+    {
+      "exhaustive_truth_cases_passed": 256,
+      "istar_depth": 4,
+      "istar_word_len": 164,
+      "n_absorbed_z2_wires": 0,
+      "n_vars": 8,
+      "orig_depth": 4,
+      "policy": "posix_cap_8var"
+    },
+    {
+      "exhaustive_truth_cases_passed": 1024,
+      "istar_depth": 3,
+      "istar_word_len": 102,
+      "n_absorbed_z2_wires": 3,
+      "n_vars": 10,
+      "orig_depth": 4,
+      "policy": "ipc_multiring_10var_hybrid"
+    }
+  ],
+  "receipt_sha256": "6a0c74e320386bc7d639b59333c23146209ae6d99e651e8484f3c33b77da3ef2",
+  "schema": "istar.gate22_barrington_v2.v1"
+}

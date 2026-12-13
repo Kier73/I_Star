@@ -1,0 +1,20 @@
+{
+  "component": "I*-Mesh v1.0 Live UDP Socket Wire Engine (AVX-512 VBMI Constant-Time)",
+  "packet_bytes": 64,
+  "live_udp_socket_tests": {
+    "honest_3hop_rpc": "PASS",
+    "causal_reorder_mitm_caught": true,
+    "sticky_trap_propagation_caught": true,
+    "padic_coordinate_tamper_caught": true,
+    "ooo_64chunk_binary_tree_merge_parity": true
+  },
+  "wire_speed_1core": {
+    "mpps": 93.01,
+    "header_gbps_bytes_per_sec": 5.95,
+    "equivalent_64b_ethernet_gbps": 47.6,
+    "ns_per_packet_constant_time": 10.75
+  },
+  "sha256": {
+    "istar_mesh_wire.c": "52c42c9e8bece57d88988ef60b6025963dae699615dbc08ae4d0abc90709f801"
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "schema": "istar-sub-os-kr-hqm-v0.9-track3-receipt",
+  "generated_utc": "2026-12-13T02:09:46.133855+00:00",
+  "directory": "/tmp/istar_v09_track3",
+  "environment": {
+    "cpu_model": "Intel(R) Xeon(R) Platinum 8481C",
+    "vcpus": 2,
+    "gcc": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0",
+    "compile_cmd": "gcc -O3 -march=native -Wall -Wextra -Werror -o kr_hqm_v09_proto kr_hqm_v09_proto.c",
+    "python": "3.11.2",
+    "sympy": "1.13.3",
+    "numpy": "2.1.3"
+  },
+  "verifier_summary": {
+    "total_kernels": 6,
+    "passed_count": 4,
+    "refused_count": 2,
+    "total_elapsed_ms": 727.65,
+    "bundle_sha256": "ae6a5854240e39fd1fad5f52416a3c5e95a9a4e418b9ce5ec58008e3802cd3a6",
+    "verdicts": {
+      "a_istar_120_plus_8_traps": "PASS",
+      "b_ar2_matrix_z2_64": "PASS",
+      "c_q16_fixed_point_ar2": "FAIL_CLOSED",
+      "d_ieee754_float64_accumulator": "FAIL_CLOSED",
+      "e_protobuf_varint_monoid": "PASS",
+      "f_spin4_istar_x_istar_dyck2": "PASS"
+    }
+  },
+  "benchmark_results": {
+    "corpus_bytes": 67108864,
+    "corpus_mib": 64.0,
+    "http206_chunk_bytes": 1048576,
+    "http206_num_chunks": 64,
+    "bench_iters": 7,
+    "scanner_a_protobuf": {
+      "scalar_best_ms": 300.4375,
+      "scalar_gb_s": 0.2234,
+      "kr_hqm_best_ms": 8.4104,
+      "kr_hqm_gb_s": 7.9793,
+      "speedup_x": 35.722,
+      "varint_count": 36496348,
+      "tag_count": 18248174,
+      "end_mask_hash": "0x4c0ff33c2c1fe6d4",
+      "tag_mask_hash": "0xe37e44b032f90993",
+      "end_bit_mismatches_of_67108864": 0,
+      "tag_bit_mismatches_of_67108864": 0,
+      "bit_exact_parity": true,
+      "cross_boundary_overlong_11byte_trap_parity": true
+    },
+    "scanner_b_framed_http206": {
+      "scalar_best_ms": 62.927,
+      "scalar_gb_s": 1.0665,
+      "pass1_spin4_best_ms": 20.8554,
+      "pass1_spin4_gb_s": 3.2178,
+      "pass1_spin4_speedup_x": 3.017,
+      "pass2_stack_merge_best_ms": 20.3632,
+      "pass2_stack_merge_gb_s": 3.2956,
+      "pass2_stack_merge_speedup_x": 3.09,
+      "two_pass_separate_ms": 41.2185,
+      "two_pass_separate_gb_s": 1.6281,
+      "two_pass_separate_speedup_x": 1.527,
+      "fused_single_scan_ms": 22.6693,
+      "fused_single_scan_gb_s": 2.9603,
+      "fused_single_scan_speedup_x": 2.776,
+      "total_delims": 2064474,
+      "max_depth": 12,
+      "scalar_valid": true,
+      "spin4_final_state": [
+        0,
+        0
+      ],
+      "pass2_valid": true,
+      "fused_valid": true,
+      "chunks_with_cross_boundary_state": 64,
+      "http206_4way_merge_associativity_verified": true,
+      "delim_count_parity": true
+    },
+    "torture_suite": [
+      {
+        "case": "kernel_collision_30_30",
+        "len": 120,
+        "expected_valid": 0,
+        "scalar_valid": 0,
+        "spin4_pass1_accepts": 1,
+        "spin4_state": [
+          0,
+          0
+        ],
+        "stack_pass2_accepts": 0,
+        "combined_valid": 0,
+        "parity_ok": 1
+      },
+      {
+        "case": "kernel_collision_60_60",
+        "len": 240,
+        "expected_valid": 0,
+        "scalar_valid": 0,
+        "spin4_pass1_accepts": 1,
+        "spin4_state": [
+          0,
+          0
+        ],
+        "stack_pass2_accepts": 0,
+        "combined_valid": 0,
+        "parity_ok": 1
+      },
+      {
+        "case": "valid_deep_nested_30_30",
+        "len": 120,
+        "expected_valid": 1,
+        "scalar_valid": 1,
+        "spin4_pass1_accepts": 1,
+        "spin4_state": [
+          0,
+          0
+        ],
+        "stack_pass2_accepts": 1,
+        "combined_valid": 1,
+        "parity_ok": 1
+      },
+      {
+        "case": "cross_nested_curly_square",
+        "len": 4,
+        "expected_valid": 0,
+        "scalar_valid": 0,
+        "spin4_pass1_accepts": 0,
+        "spin4_state": [
+          103,
+          101
+        ],
+        "stack_pass2_accepts": 0,
+        "combined_valid": 0,
+        "parity_ok": 1
+      },
+      {
+        "case": "underflow_close_first",
+        "len": 2,
+        "expected_valid": 0,
+        "scalar_valid": 0,
+        "spin4_pass1_accepts": 1,
+        "spin4_state": [
+          0,
+          0
+        ],
+        "stack_pass2_accepts": 0,
+        "combined_valid": 0,
+        "parity_ok": 1
+      },
+      {
+        "case": "unclosed_mismatch",
+        "len": 3,
+        "expected_valid": 0,
+        "scalar_valid": 0,
+        "spin4_pass1_accepts": 0,
+        "spin4_state": [
+          101,
+          26
+        ],
+        "stack_pass2_accepts": 0,
+        "combined_valid": 0,
+        "parity_ok": 1
+      },
+      {
+        "case": "64MiB_http206_boundary_collision_30_30",
+        "len": 67108864,
+        "expected_valid": 0,
+        "scalar_valid": 0,
+        "spin4_pass1_accepts": 1,
+        "spin4_state": [
+          0,
+          0
+        ],
+        "stack_pass2_accepts": 0,
+        "combined_valid": 0,
+        "parity_ok": 1
+      }
+    ],
+    "all_torture_parity_ok": true
+  },
+  "honest_limitations": [
+    "Protobuf scanner models wire-type-0 (varint-only) tag/value streams; length-delimited (wire-type-2) payloads with arbitrary embedded binary bytes require length-skipping on top of the varint boundary index.",
+    "Spin(4) = I* x I* is a finite homomorphic fast-rejector, not a standalone Dyck-2 acceptor: any word in ker(phi) such as {^30 [^30 }^30 ]^30 or underflow }{ maps to (0,0) and MUST be verified by Pass-2 associative stack-merge.",
+    "Pass-2 associative stack-merge summary size is O(max unmatched nesting depth per chunk) rather than O(1); on adversarial unclosed streams (e.g., 64 MiB of '{'), chunk summaries grow linearly with chunk size.",
+    "Benchmarks were executed single-threaded on a 2-vCPU virtualized Sapphire Rapids guest (Intel Xeon Platinum 8481C); absolute GB/s reflects guest memory bandwidth and single-core execution, though HTTP 206 chunk scanning is embarrassingly parallel across cores.",
+    "kr_hqm_verify.py verifies explicitly modeled algebraic kernels rather than automatically lifting arbitrary C/GIMPLE loop ASTs."
+  ],
+  "files": {
+    "kr_hqm_verify.py": {
+      "path": "/tmp/istar_v09_track3/kr_hqm_verify.py",
+      "bytes": 28895,
+      "sha256": "9464e5a97c7efd75f9b9af45fce492d2e1994aab802452947309ad5c676f9471"
+    },
+    "kr_hqm_certificates.json": {
+      "path": "/tmp/istar_v09_track3/kr_hqm_certificates.json",
+      "bytes": 8272,
+      "sha256": "f1cd3aafab70290d26adba9857d2d9de0bbfed434edb1d82a85fd83dfdab37d4"
+    },
+    "istar_table.h": {
+      "path": "/tmp/istar_v09_track3/istar_table.h",
+      "bytes": 45410,
+      "sha256": "ace2502ccd0fd6b7bf90bff9bbb3b7cc08dd00e4effcc9e3847b830fad46dc64"
+    },
+    "kr_hqm_v09_proto.c": {
+      "path": "/tmp/istar_v09_track3/kr_hqm_v09_proto.c",
+      "bytes": 43031,
+      "sha256": "714a3b1810c7b541fcc32739e517b619a210b0349d9e1223ec1ede4186e72556"
+    },
+    "kr_hqm_v09_proto": {
+      "path": "/tmp/istar_v09_track3/kr_hqm_v09_proto",
+      "bytes": 54264,
+      "sha256": "4707de33c7f134abf1bd691fa027c7d11d2c6da4a0a65c2aa340f0fb9a0f60ff"
+    },
+    "proto_bench_results.json": {
+      "path": "/tmp/istar_v09_track3/proto_bench_results.json",
+      "bytes": 2946,
+      "sha256": "6cec05ef9d3c95383b71c4421adbc119e93c5bd24aaf44b68b5292371ac90191"
+    }
+  }
+}

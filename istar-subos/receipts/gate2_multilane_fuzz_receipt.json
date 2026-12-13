@@ -1,0 +1,67 @@
+{
+  "all_gate2_passed": true,
+  "canonical_table_sha256": "90e3d2062e8bed34f9b32c707e441c18a86d996e246a71238041dc9095a8183f",
+  "compiler": "gcc -O3 -std=c11 -Wall -Wextra -Werror -fopenmp -march=native",
+  "gate21_multilane_l1_omp": {
+    "ct_exhaustive_16384_mul_128_inv_exact": true,
+    "ct_ns_per_op_ppm": 1525080000,
+    "elapsed_ns": 40747565,
+    "meets_1p5_gops_target": true,
+    "swar_trap_1024_exact": true,
+    "threads": 8,
+    "throughput_gops_ppm": 6282600,
+    "total_istar_ops": 256000000
+  },
+  "gate22_barrington_v2_receipt_sha256": "6a0c74e320386bc7d639b59333c23146209ae6d99e651e8484f3c33b77da3ef2",
+  "gate22_policies_verified": [
+    {
+      "exhaustive_truth_cases_passed": 32,
+      "istar_depth": 4,
+      "istar_word_len": 88,
+      "n_absorbed_z2_wires": 0,
+      "n_vars": 5,
+      "orig_depth": 4,
+      "policy": "mmu_5var"
+    },
+    {
+      "exhaustive_truth_cases_passed": 256,
+      "istar_depth": 4,
+      "istar_word_len": 164,
+      "n_absorbed_z2_wires": 0,
+      "n_vars": 8,
+      "orig_depth": 4,
+      "policy": "posix_cap_8var"
+    },
+    {
+      "exhaustive_truth_cases_passed": 1024,
+      "istar_depth": 3,
+      "istar_word_len": 102,
+      "n_absorbed_z2_wires": 3,
+      "n_vars": 10,
+      "orig_depth": 4,
+      "policy": "ipc_multiring_10var_hybrid"
+    }
+  ],
+  "gate23_rv32im_fuzz_10m": {
+    "bypassed": 0,
+    "elapsed_ns": 8178608978,
+    "n_fuzz": 10000000,
+    "rollback_leaks": 0,
+    "trap_breakdown": {
+      "holonomy": 2587991,
+      "invalid_state": 1328504,
+      "policy_denied": 3701121,
+      "ring_violation": 1249200,
+      "tx_or_mem_fault": 839814
+    },
+    "trapped": 9706630
+  },
+  "gate24_nested_irq_fork_concurrency": {
+    "fork_capability_attenuation_exact": true,
+    "nested_3deep_irq_isolation_exact": true,
+    "omp_160k_reversible_tx_errors": 0
+  },
+  "receipt_sha256": "f8c1c8db5e8b7bb0ede50c1229c8a9ce72c4a19855f4b667c7325d63c5a2e531",
+  "schema": "istar.gate2_multilane_fuzz_suite.v1",
+  "warnings": 0
+}

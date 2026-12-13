@@ -1,0 +1,49 @@
+{
+  "track": "Track 1 (Phase 1A): Constant-Time Algebraic SIMD I* Multiplier",
+  "cpu": "Intel Xeon Platinum 8481C (Sapphire Rapids, AVX2 + AVX-512 VBMI)",
+  "compiler": "gcc 12.2.0 -O3 -march=native",
+  "zero_secret_indexed_loads": true,
+  "contains_float": false,
+  "perfect_linear_hash_mod256_weights": [
+    70,
+    173,
+    137,
+    85,
+    29,
+    249,
+    132,
+    223
+  ],
+  "parity": {
+    "avx2_16lane_16384": "16384/16384 PASS",
+    "avx512_32lane_16384": "16384/16384 PASS",
+    "xmm_vbmi_8lane_16384": "16384/16384 PASS"
+  },
+  "benchmarks": {
+    "l1_cayley_ref_ns_per_op": 2.65,
+    "v02_ct_linear_ref_ns_per_op": 1530.0,
+    "v09_ct_linear_autovec_ns_per_op": 295.48,
+    "avx2_16lane_call_ns": 68.44,
+    "avx2_16lane_amortized_ns_per_op": 4.28,
+    "avx512_32lane_call_ns": 50.48,
+    "avx512_32lane_amortized_ns_per_op": 1.58,
+    "avx512_1core_throughput_gops": 0.708,
+    "xmm_vbmi_8lane_word_ns": 61.01,
+    "speedup_vs_v02_ct_baseline_avx512": 968.4,
+    "speedup_vs_v02_ct_baseline_avx2": 357.5
+  },
+  "dudect_side_channel_audit": {
+    "samples_total": 998711,
+    "fix_mean_cycles": 171.39,
+    "rnd_mean_cycles": 171.38,
+    "welch_t": 0.553,
+    "threshold": 4.5,
+    "pass": true
+  },
+  "files_sha256": {
+    "gen_istar_table.py": "01c32810b90057bd5c22582c38de8e2d90f4bd85b12f93eea846b82b7a27e9fc",
+    "istar_tables.h": "967acb74cd345aa5537fdc0c5f296e2fdd8edcbf9bb29fe80b945414c5c759c9",
+    "istar_ct_simd.c": "d345abedb20e360e74f959443072fca00e227a0d728cdd76aa8663121fba8209",
+    "istar_ct_simd_v2.c": "e3420ea4bdb249bcc62fb184c06b9cadfa6a02a5f255af8f4f51917804de8600"
+  }
+}
