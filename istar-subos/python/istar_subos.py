@@ -28,6 +28,10 @@ from typing import Dict, List, Optional, Tuple
 import istar_spec as spec
 from receipt_utils import sign_receipt, to_ppm, contains_float
 
+# Canonical uint16 (I*)^8 seal discriminator matching istar_lane8.h (ISTAR8_SEAL_SCHEMA_ID = 1)
+SEAL_LANE_SCHEMA = "istar8_2i_u64"
+SEAL_SCHEMA_ID = 1  # uint16: 1=istar8_2i_u64, 2=sl2_z32_lane8, 3=arx_involution_u32x8, 4=vl_holonomy_envelope_v1
+
 
 # ---------------------------------------------------------------------------
 # 1. Core 7-bit I* ALU with Fail-Closed Trap Propagation & Reversible Log

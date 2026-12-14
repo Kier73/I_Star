@@ -13,6 +13,7 @@
  * Distinct from VLD Genomic-Algebra's 128-byte "sl2_z32_lane8" (SL_2(Z/2^32Z)^8).
  */
 #define ISTAR8_WIRE_SCHEMA_TAG "istar8_2i_u64"
+#define ISTAR8_SEAL_SCHEMA_ID  ((uint16_t)1u)
 #define ISTAR8_WIRE_BYTES      8u
 #define ISTAR8_LANES           8u
 #define ISTAR8_GROUP_ORDER     120u
