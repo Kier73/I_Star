@@ -6,6 +6,19 @@
 #include <stddef.h>
 #include <stdbool.h>
 
+/*
+ * Canonical (I*)^8 wire/receipt schema tag: "istar8_2i_u64"
+ * 8-byte uint64_t packing 8 independent 7-bit lanes in 2I subset SU(2)
+ * (0..119 = I*, 120..127 = sticky fail-closed TRAP ideal, identity = 0ULL).
+ * Distinct from VLD Genomic-Algebra's 128-byte "sl2_z32_lane8" (SL_2(Z/2^32Z)^8).
+ */
+#define ISTAR8_WIRE_SCHEMA_TAG "istar8_2i_u64"
+#define ISTAR8_WIRE_BYTES      8u
+#define ISTAR8_LANES           8u
+#define ISTAR8_GROUP_ORDER     120u
+#define ISTAR8_TRAP_MIN_LANE   120u
+#define ISTAR8_TRAP_MAX_LANE   127u
+
 typedef uint64_t istar8_t;
 #define ISTAR8_IDENTITY ((istar8_t)0ULL)
 

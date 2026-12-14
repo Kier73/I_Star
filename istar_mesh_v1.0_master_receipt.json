@@ -13,8 +13,8 @@
   },
   "files": {
     "istar_mesh_v1.0/wire/istar_mesh_wire.c": {
-      "bytes": 19934,
-      "sha256": "1628d374998db6ed2ceea715d08c191451926926f8614b967af411aaac30196f"
+      "bytes": 20099,
+      "sha256": "833aeadb54299bb0a9061a3291c661ce07dcd8f31bac78979346bae3ce64866e"
     },
     "istar_mesh_v1.0/wire/wire_receipt.json": {
       "bytes": 635,
@@ -44,5 +44,6 @@
       "bytes": 12506,
       "sha256": "f2b6d2fdfb24c5572eacaf58a752f789f73a00c947c124813637e1f839f7121c"
     }
-  }
+  },
+  "holonomy_schema_tag": "istar8_2i_u64"
 }

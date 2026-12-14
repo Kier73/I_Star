@@ -119,6 +119,41 @@ class TestIStarConformance(unittest.TestCase):
             self.assertEqual(fp.stat().st_size, entry["bytes"])
             self.assertEqual(hashlib.sha256(fp.read_bytes()).hexdigest(), entry["sha256"])
 
+    def test_istar8_wire_schema_tag_disambiguation(self):
+        sys.path.insert(0, str(SUBOS / "spec"))
+        sys.path.insert(0, str(SUBOS / "python"))
+        import istar_spec  # noqa: E402
+        import receipt_utils  # noqa: E402
+
+        self.assertEqual(istar_spec.ISTAR8_WIRE_SCHEMA_TAG, "istar8_2i_u64")
+        self.assertEqual(istar_spec.ISTAR8_WIRE_BYTES, 8)
+        self.assertEqual(receipt_utils.ISTAR8_SEAL_TAG, "istar8_2i_u64")
+
+        clean_desc = receipt_utils.make_istar8_seal_descriptor(0)
+        self.assertEqual(clean_desc["seal_tag"], "istar8_2i_u64")
+        self.assertFalse(clean_desc["has_trap"])
+        self.assertFalse(receipt_utils.contains_float(clean_desc))
+
+        trap_desc = receipt_utils.make_istar8_seal_descriptor(122 << 16)
+        self.assertEqual(trap_desc["seal_tag"], "istar8_2i_u64")
+        self.assertTrue(trap_desc["has_trap"])
+
+        for rel in (
+            "istar-subos/c11/istar_lane8.h",
+            "istar_mesh_v1.0/wire/istar_mesh_wire.c",
+            "istar_swarm_os_v1.0/runtime/istar_swarm_runtime.c",
+        ):
+            src = (ROOT / rel).read_text(encoding="utf-8")
+            self.assertIn('#define ISTAR8_WIRE_SCHEMA_TAG "istar8_2i_u64"', src, msg=rel)
+
+        for mf_name in (
+            "istar_v09_master_receipt.json",
+            "istar_mesh_v1.0_master_receipt.json",
+            "istar_swarm_os_v1.0_master_receipt.json",
+        ):
+            data = json.loads((ROOT / mf_name).read_text(encoding="utf-8"))
+            self.assertEqual(data.get("holonomy_schema_tag"), "istar8_2i_u64", msg=mf_name)
+
 
 if __name__ == "__main__":
     unittest.main()

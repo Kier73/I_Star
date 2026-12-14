@@ -242,8 +242,11 @@ static int install_trap_seccomp_lockdown(void) {
 }
 
 // Hardened 64-byte I*-Swarm OS Delegation Packet
+// Canonical (I*)^8 wire schema tag: "istar8_2i_u64" (8B 2I subset SU(2), distinct from sl2_z32_lane8)
+#define ISTAR8_WIRE_SCHEMA_TAG "istar8_2i_u64"
+
 typedef struct __attribute__((packed)) {
-    uint64_t holonomy8;   // 8B: axis-disjoint S_{5,10} (I*)^8
+    uint64_t holonomy8;   // 8B istar8_2i_u64: axis-disjoint S_{5,10} (I*)^8
     int32_t  q5[4];       // 16B: LPS 5-adic provenance (w == 1 mod 4)
     uint32_t depth;       // 4B: causal depth
     uint32_t tool_id;     // 4B: requested tool ID

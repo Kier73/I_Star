@@ -199,9 +199,12 @@ static uint64_t keyed_mac64(uint64_t key0, uint64_t key1, uint64_t h, q5_t q, ui
 
 // -----------------------------------------------------------------------------
 // Fixed 64-Byte I*-Mesh Wire Packet (O(1) wire size independent of swarm N!)
+// Canonical (I*)^8 wire schema tag: "istar8_2i_u64" (8B 2I subset SU(2), distinct from sl2_z32_lane8)
 // -----------------------------------------------------------------------------
+#define ISTAR8_WIRE_SCHEMA_TAG "istar8_2i_u64"
+
 typedef struct __attribute__((packed)) {
-    uint64_t holonomy8;   // 8B: (I*)^8 non-Abelian capability/causal register
+    uint64_t holonomy8;   // 8B istar8_2i_u64: (I*)^8 non-Abelian capability/causal register
     int32_t  q5[4];       // 16B: 5-adic Bruhat-Tits coordinate (depth <= 12 per epoch window)
     uint32_t epoch;       // 4B: causal depth / epoch counter
     uint16_t chunk_id;    // 2B: chunk / shard ID for out-of-order merge

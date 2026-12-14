@@ -132,5 +132,6 @@
       "bytes": 6918,
       "sha256": "9201241afe06bd78ff0ccf1e0beb5b79fdf69435af705fa14512e595aaa927cf"
     }
-  }
+  },
+  "holonomy_schema_tag": "istar8_2i_u64"
 }

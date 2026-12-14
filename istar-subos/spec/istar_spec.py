@@ -12,6 +12,12 @@ import json
 from itertools import permutations, product
 from typing import Dict, List, Tuple
 
+# Canonical 8-lane (I*)^8 wire/receipt schema tag (distinct from sl2_z32_lane8)
+ISTAR8_WIRE_SCHEMA_TAG = "istar8_2i_u64"
+ISTAR8_WIRE_BYTES      = 8
+ISTAR8_LANES           = 8
+ISTAR8_IDENTITY_U64    = 0
+
 # 7-bit Trap / Fail-Closed Codes (120..127)
 TRAP_MIN              = 120
 TRAP_UNSPECIFIED      = 120
