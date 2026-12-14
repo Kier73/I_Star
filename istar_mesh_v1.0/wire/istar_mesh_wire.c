@@ -25,7 +25,7 @@
 #include <sys/socket.h>
 #include <sys/wait.h>
 #include <immintrin.h>
-#include "/tmp/istar_v09_track1/istar_tables.h"
+#include "../../istar_v0.9.0/track1_ct_simd/istar_tables.h"
 
 // -----------------------------------------------------------------------------
 // Constant-Time AVX-512 VBMI (I*)^8 Engine (from Track 1, zero secret loads)

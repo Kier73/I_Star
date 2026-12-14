@@ -13,8 +13,8 @@
   },
   "files": {
     "istar_swarm_os_v1.0/runtime/istar_swarm_runtime.c": {
-      "bytes": 21545,
-      "sha256": "638781c4d517c32995b03c4ec5ae1880450b6e715620668abefcf2e180e55b88"
+      "bytes": 21557,
+      "sha256": "3037b1bde8494000c3699244f2897c0a502546c98e3d2f6eca90451750e9103a"
     },
     "istar_swarm_os_v1.0/runtime/runtime_receipt.json": {
       "bytes": 859,

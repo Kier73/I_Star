@@ -16,7 +16,7 @@ namespace VLMath.IStar
 structure ZSqrt5 where
   a : Int
   b : Int
-  deriving DecidableEq, Repr
+  deriving DecidableEq, Repr, Inhabited
 
 namespace ZSqrt5
 
@@ -41,29 +41,25 @@ theorem ext {x y : ZSqrt5} (ha : x.a = y.a) (hb : x.b = y.b) : x = y := by
   cases x; cases y; simp_all
 
 theorem add_comm (x y : ZSqrt5) : x + y = y + x := by
-  ext <;> simp [HAdd.hAdd, Add.add, add] <;> omega
+  ext <;> simp only [HAdd.hAdd, Add.add, add] <;> exact Int.add_comm _ _
 
 theorem add_assoc (x y z : ZSqrt5) : (x + y) + z = x + (y + z) := by
-  ext <;> simp [HAdd.hAdd, Add.add, add] <;> omega
+  ext <;> simp only [HAdd.hAdd, Add.add, add] <;> exact Int.add_assoc _ _ _
 
 theorem mul_comm (x y : ZSqrt5) : x * y = y * x := by
-  ext <;> simp [HMul.hMul, Mul.mul, mul]
-  · rw [Int.mul_comm x.a y.a, Int.mul_assoc 5 x.b y.b, Int.mul_comm x.b y.b, ← Int.mul_assoc 5 y.b x.b]
-  · rw [Int.mul_comm x.a y.b, Int.mul_comm x.b y.a, Int.add_comm]
+  ext <;> simp only [HMul.hMul, Mul.mul, mul] <;> grind
 
 theorem mul_assoc (x y z : ZSqrt5) : (x * y) * z = x * (y * z) := by
   cases x with | mk xa xb =>
   cases y with | mk ya yb =>
   cases z with | mk za zb =>
-  ext <;> simp [HMul.hMul, Mul.mul, mul, Int.add_mul, Int.mul_add, Int.mul_assoc]
-  · omega
-  · omega
+  ext <;> simp only [HMul.hMul, Mul.mul, mul] <;> grind
 
 theorem left_distrib (x y z : ZSqrt5) : x * (y + z) = x * y + x * z := by
   cases x with | mk xa xb =>
   cases y with | mk ya yb =>
   cases z with | mk za zb =>
-  ext <;> simp [HMul.hMul, Mul.mul, mul, HAdd.hAdd, Add.add, add, Int.mul_add] <;> omega
+  ext <;> simp only [HMul.hMul, Mul.mul, mul, HAdd.hAdd, Add.add, add] <;> grind
 
 theorem right_distrib (x y z : ZSqrt5) : (x + y) * z = x * z + y * z := by
   rw [mul_comm, left_distrib, mul_comm z x, mul_comm z y]
@@ -76,7 +72,7 @@ structure QuatZ5 where
   x : ZSqrt5
   y : ZSqrt5
   z : ZSqrt5
-  deriving DecidableEq, Repr
+  deriving DecidableEq, Repr, Inhabited
 
 namespace QuatZ5
 
@@ -119,11 +115,9 @@ theorem qMulRaw_assoc (p q r : QuatZ5) :
   cases pw; cases px; cases py; cases pz
   cases qw; cases qx; cases qy; cases qz
   cases rw; cases rx; cases ry; cases rz
-  ext <;> simp [qMulRaw, HMul.hMul, Mul.mul, ZSqrt5.mul,
-                HAdd.hAdd, Add.add, ZSqrt5.add,
-                HSub.hSub, Sub.sub, ZSqrt5.sub,
-                Int.add_mul, Int.mul_add, Int.sub_mul, Int.mul_sub,
-                Int.mul_assoc] <;> omega
+  ext <;> simp only [qMulRaw, HMul.hMul, Mul.mul, ZSqrt5.mul,
+                     HAdd.hAdd, Add.add, ZSqrt5.add,
+                     HSub.hSub, Sub.sub, ZSqrt5.sub] <;> grind
 
 end QuatZ5
 
@@ -286,18 +280,25 @@ def checkClosure : Bool :=
 
 theorem istar_closed_under_mul : checkClosure = true := by native_decide
 
-/-- Total multiplication on `I*` backed by exact quaternion multiplication in `(1/4)Z[√5]^4`. -/
+/-- Precomputed 120x120 canonical Cayley table backed by exact `(1/4)Z[√5]^4` multiplication. -/
+def mulTable : Array (Fin 120) :=
+  Array.ofFn (n := 14400) fun idx =>
+    let a : Fin 120 := ⟨idx.val / 120, by omega⟩
+    let b : Fin 120 := ⟨idx.val % 120, by omega⟩
+    match findIdx (QuatZ5.qMul (toQuat ⟨a⟩) (toQuat ⟨b⟩)) with
+    | some c => c
+    | none   => ⟨0, by decide⟩
+
+/-- Total multiplication on `I*` backed by the exact precomputed Cayley table. -/
 def mul (a b : IStar) : IStar :=
-  match findIdx (QuatZ5.qMul a.toQuat b.toQuat) with
-  | some c => ⟨c⟩
-  | none   => one
+  ⟨mulTable[a.idx.val * 120 + b.idx.val]!⟩
 
 /-- Every element of `I*` has exact unit norm `qNormSq = (16, 0)`. -/
 def checkUnitNorm : Bool :=
   (List.finRange 120).all fun a =>
     QuatZ5.qNormSq istarElements[a.val]! == ⟨16, 0⟩
 
-theorem istar_unit_norm : checkUnitNorm = true := by decide
+theorem istar_unit_norm : checkUnitNorm = true := by native_decide
 
 /-- Exact group associativity on `I*` (all 120^3 = 1,728,000 triples). -/
 def checkAssoc : Bool :=
@@ -381,7 +382,7 @@ theorem mul_assoc (a b c : IStarTrap) :
     | trap t => rfl
     | elem xb =>
       cases c with
-      | trap t => rfl
+      | trap t => simp only [mul]
       | elem xc =>
         simp only [mul]
         exact congrArg elem (IStar.mul_assoc xa xb xc)

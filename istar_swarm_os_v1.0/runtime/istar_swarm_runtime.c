@@ -32,7 +32,7 @@
 #include <linux/seccomp.h>
 #include <linux/audit.h>
 #include <immintrin.h>
-#include "/tmp/istar_v09_track1/istar_tables.h"
+#include "../../istar_v0.9.0/track1_ct_simd/istar_tables.h"
 
 // -----------------------------------------------------------------------------
 // 1. Constant-Time AVX-512 VBMI (I*)^8 Engine (Zero Secret-Indexed Loads)
