@@ -107,14 +107,21 @@ class BarringtonCompiler:
       0 (IDENTITY)  when predicate == False
       g_out         when predicate == True   (default g_out = Class-6 g_true = 88)
     """
-    def __init__(self, alu: IStarALU, max_depth: int = 5):
+    def __init__(
+        self,
+        alu: IStarALU,
+        max_depth: Optional[int] = None,
+        max_instructions: Optional[int] = None,
+    ):
         self.alu = alu
         self.max_depth = max_depth
+        self.max_instructions = max_instructions
         self.g_true = alu.barr["g_true"]  # 88
         self.a = alu.barr["a"]            # 89
         self.b = alu.barr["b"]            # 91
         self.u_a = alu.barr["u_a"]        # 7
         self.u_b = alu.barr["u_b"]        # 3
+        self._memo: Dict[BoolNode, List[BarrInstr]] = {}
         # Precompute conjugators from g_true to any element in Class 6 (and their inverses)
         self.class6 = set(alu.barr["class_elements"])
         self._conj_from_g: Dict[int, int] = {}
@@ -122,6 +129,65 @@ class BarringtonCompiler:
             self._conj_from_g[x] = next(
                 h for h in range(120) if alu.conj(h, self.g_true) == x
             )
+
+    def _rebalance(self, node: BoolNode) -> BoolNode:
+        """Algebraically simplify and rebalance associative AND/OR/XOR chains to O(log L) depth."""
+        if node.op in ("CONST", "VAR"):
+            return node
+        if node.op == "NOT":
+            inner = self._rebalance(node.left)
+            if inner.op == "NOT":
+                return inner.left
+            if inner.op == "CONST":
+                return BoolNode("CONST", 0 if inner.val else 1)
+            return BoolNode("NOT", left=inner)
+        if node.op in ("AND", "OR", "XOR"):
+            op = node.op
+            flat: List[BoolNode] = []
+
+            def _collect(cur: BoolNode) -> None:
+                if cur.op == op:
+                    _collect(cur.left)
+                    _collect(cur.right)
+                else:
+                    flat.append(self._rebalance(cur))
+
+            _collect(node)
+            # Constant folding & identity collapse
+            if op == "AND":
+                if any(c.op == "CONST" and not c.val for c in flat):
+                    return BoolNode("CONST", 0)
+                flat = [c for c in flat if not (c.op == "CONST" and c.val)]
+                if not flat:
+                    return BoolNode("CONST", 1)
+            elif op == "OR":
+                if any(c.op == "CONST" and c.val for c in flat):
+                    return BoolNode("CONST", 1)
+                flat = [c for c in flat if not (c.op == "CONST" and not c.val)]
+                if not flat:
+                    return BoolNode("CONST", 0)
+            elif op == "XOR":
+                parity = 0
+                kept: List[BoolNode] = []
+                for c in flat:
+                    if c.op == "CONST":
+                        parity ^= 1 if c.val else 0
+                    else:
+                        kept.append(c)
+                if not kept:
+                    return BoolNode("CONST", parity)
+                flat = kept
+                if parity:
+                    flat[0] = self._rebalance(BoolNode("NOT", left=flat[0]))
+
+            def _build_balanced(items: List[BoolNode]) -> BoolNode:
+                if len(items) == 1:
+                    return items[0]
+                mid = len(items) // 2
+                return BoolNode(op, left=_build_balanced(items[:mid]), right=_build_balanced(items[mid:]))
+
+            return _build_balanced(flat)
+        raise ValueError(f"Unknown BoolNode op: {node.op!r}")
 
     def _conjugate_prog(self, prog: List[BarrInstr], u: int) -> List[BarrInstr]:
         # Replacing each step g -> u * g * u^{-1} conjugates the whole product!
@@ -151,17 +217,26 @@ class BarringtonCompiler:
                 out.append((v, g0, g1))
         return out
 
+    def _check_budget(self, prog: List[BarrInstr]) -> List[BarrInstr]:
+        if self.max_instructions is not None and len(prog) > self.max_instructions:
+            raise ValueError(
+                f"Barrington in-motion instruction budget exceeded: {len(prog)} > {self.max_instructions}"
+            )
+        return prog
+
     def _compile_norm(self, node: BoolNode) -> List[BarrInstr]:
         """Compile node to output 0 if False, self.g_true (88) if True."""
+        if node in self._memo:
+            return self._memo[node]
         if node.op == "CONST":
-            return [(-1, self.g_true, self.g_true)] if node.val else []
-        if node.op == "VAR":
-            return [(int(node.val), 0, self.g_true)]
-        if node.op == "NOT":
+            res = [(-1, self.g_true, self.g_true)] if node.val else []
+        elif node.op == "VAR":
+            res = [(int(node.val), 0, self.g_true)]
+        elif node.op == "NOT":
             # If P outputs 0 (False) or g (True), then P^{-1} * g outputs g (False) or 0 (True)!
             inv_p = self._invert_prog(self._compile_norm(node.left))
-            return self._coalesce(inv_p + [(-1, self.g_true, self.g_true)])
-        if node.op == "AND":
+            res = self._coalesce(inv_p + [(-1, self.g_true, self.g_true)])
+        elif node.op == "AND":
             # A outputs {0, a}, B outputs {0, b}; [A, B] = A B A^{-1} B^{-1} outputs {0, g_true}!
             pL = self._compile_norm(node.left)
             pR = self._compile_norm(node.right)
@@ -169,31 +244,68 @@ class BarringtonCompiler:
             B = self._conjugate_prog(pR, self.u_b)
             Ai = self._invert_prog(A)
             Bi = self._invert_prog(B)
-            return self._coalesce(A + B + Ai + Bi)
-        if node.op == "OR":
+            res = self._coalesce(A + B + Ai + Bi)
+        elif node.op == "OR":
             # De Morgan: A | B = !(!A & !B)
-            return self._compile_norm(
+            res = self._compile_norm(
                 BoolNode("NOT", left=BoolNode("AND",
                     left=BoolNode("NOT", left=node.left),
                     right=BoolNode("NOT", left=node.right)))
             )
-        if node.op == "XOR":
+        elif node.op == "XOR":
             # A ^ B = (A & !B) | (!A & B)
-            return self._compile_norm(
+            res = self._compile_norm(
                 BoolNode("OR",
                     left=BoolNode("AND", left=node.left, right=BoolNode("NOT", left=node.right)),
                     right=BoolNode("AND", left=BoolNode("NOT", left=node.left), right=node.right))
             )
-        raise ValueError(f"Unknown BoolNode op: {node.op!r}")
+        else:
+            raise ValueError(f"Unknown BoolNode op: {node.op!r}")
+        self._check_budget(res)
+        self._memo[node] = res
+        return res
+
+    def compile_central_xor(self, node: BoolNode) -> List[BarrInstr]:
+        """Compile an arbitrary-depth affine XOR/NOT/VAR/CONST tree into an O(k) linear-length
+        exact 2I central-involution program outputting 0 (+1) for False and 1 (-1) for True!
+        """
+        parity = 0
+        var_counts: Dict[int, int] = {}
+
+        def _walk(cur: BoolNode) -> None:
+            nonlocal parity
+            if cur.op == "CONST":
+                if cur.val:
+                    parity ^= 1
+            elif cur.op == "VAR":
+                vi = int(cur.val)
+                var_counts[vi] = var_counts.get(vi, 0) ^ 1
+            elif cur.op == "NOT":
+                parity ^= 1
+                _walk(cur.left)
+            elif cur.op == "XOR":
+                _walk(cur.left)
+                _walk(cur.right)
+            else:
+                raise ValueError(f"compile_central_xor requires affine XOR/NOT/VAR/CONST AST, got {cur.op!r}")
+
+        _walk(node)
+        prog: List[BarrInstr] = []
+        if parity:
+            prog.append((-1, 1, 1))
+        for vi in sorted(v for v, c in var_counts.items() if c == 1):
+            prog.append((vi, 0, 1))
+        return self._check_budget(prog)
 
     def compile(self, node: BoolNode) -> List[BarrInstr]:
-        d = node.depth()
-        if d > self.max_depth:
+        balanced = self._rebalance(node)
+        d = balanced.depth()
+        if self.max_depth is not None and d > self.max_depth:
             raise ValueError(
-                f"Barrington depth guard triggered: AST depth {d} > max_depth {self.max_depth}. "
-                "Route wide/deep arithmetic to absorbed binary lanes, not Barrington!"
+                f"Barrington depth guard triggered: balanced AST depth {d} > max_depth {self.max_depth}. "
+                "Pass max_depth=None to attempt in motion without a static depth wall."
             )
-        return self._compile_norm(node)
+        return self._compile_norm(balanced)
 
     def eval_prog(self, prog: List[BarrInstr], env_bits: List[int]) -> int:
         acc = 0

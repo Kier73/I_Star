@@ -2,7 +2,7 @@
 """barrington_v2.py — Optimizing I* Barrington Compiler v0.2 (Gate 2.2)."""
 from __future__ import annotations
 import json, os, sys, time
-from typing import Dict, List, Tuple
+from typing import Dict, List, Optional, Tuple
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "spec"))
@@ -12,7 +12,7 @@ from receipt_utils import sign_receipt, contains_float
 
 
 class OptimizingBarringtonV2:
-    def __init__(self, alu: IStarALU, max_depth: int = 4):
+    def __init__(self, alu: IStarALU, max_depth: Optional[int] = None):
         self.alu = alu
         self.max_depth = max_depth
         self.g_true = alu.barr["g_true"]
@@ -88,7 +88,10 @@ class OptimizingBarringtonV2:
                 absorbed.append((wid, node))
                 return BoolNode("VAR", wid)
             return BoolNode(node.op, left=rewrite(node.left, rem_depth - 1), right=rewrite(node.right, rem_depth - 1))
-        shrunk = root if root.depth() <= self.max_depth else rewrite(root, self.max_depth)
+        if self.max_depth is None or root.depth() <= self.max_depth:
+            shrunk = root
+        else:
+            shrunk = rewrite(root, self.max_depth)
         prog = self._compile_norm(shrunk)
         return {
             "orig_depth": root.depth(), "istar_depth": shrunk.depth(),
