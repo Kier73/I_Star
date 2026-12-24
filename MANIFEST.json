@@ -178,9 +178,9 @@
       "sha256": "8ed2282028bfce405b6841083225b3b484f4ea243d7eb831681907e66fd85143"
     },
     {
-      "bytes": 7990,
+      "bytes": 8082,
       "path": "istar-subos/python/barrington_v2.py",
-      "sha256": "075ae426479833ee52156bded68deb7ff2198cda4b0627254c285849f1cf28de"
+      "sha256": "4af23aed6ef6280c641d4be12a86a284333b60a67c34e8c166ce7a5e828d7064"
     },
     {
       "bytes": 26859,
@@ -728,9 +728,9 @@
       "sha256": "4dfe20c7999ce75b5d946778ceef55fcebf52bcc24657bcc38cbfaade38cc0c9"
     }
   ],
-  "manifest_sha256": "a1a87a54610fb375505482812a892a9095d2f3147a1cde51ad32b552b0e98314",
+  "manifest_sha256": "459a068845a9f851526408cbf0dc364896de182829c7fd122e2afedf637ed566",
   "max_file_bytes": 1871114,
   "repo": "Kier73/I_Star",
   "schema": "vld.repo-manifest.v1",
-  "total_bytes": 8101390
+  "total_bytes": 8101482
 }
