@@ -183,9 +183,9 @@
       "sha256": "4af23aed6ef6280c641d4be12a86a284333b60a67c34e8c166ce7a5e828d7064"
     },
     {
-      "bytes": 26859,
+      "bytes": 31268,
       "path": "istar-subos/python/istar_subos.py",
-      "sha256": "24bce397d312b53f6c94cb146dc33eef12379c9577503e8626120d64043a77d9"
+      "sha256": "6ea3f73828cbd91be36bbccfcf5b4b23b01648c0459673f76abe8583983d69f3"
     },
     {
       "bytes": 82330,
@@ -728,9 +728,9 @@
       "sha256": "4dfe20c7999ce75b5d946778ceef55fcebf52bcc24657bcc38cbfaade38cc0c9"
     }
   ],
-  "manifest_sha256": "459a068845a9f851526408cbf0dc364896de182829c7fd122e2afedf637ed566",
+  "manifest_sha256": "e91246e96762d68fcf3915504da6b1f3c5b2793def128282685b03cc9be03a30",
   "max_file_bytes": 1871114,
   "repo": "Kier73/I_Star",
   "schema": "vld.repo-manifest.v1",
-  "total_bytes": 8101482
+  "total_bytes": 8105891
 }
