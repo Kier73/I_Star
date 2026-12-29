@@ -1,0 +1,263 @@
+{
+  "compatibility": {
+    "envelope_schema": "vl.capability-envelope.v1",
+    "platforms": [
+      "windows",
+      "linux",
+      "darwin"
+    ],
+    "python": ">=3.11"
+  },
+  "dependencies": [],
+  "executable_artifacts": [
+    {
+      "entrypoint": "holonomy_seal_library:run_istar_holonomy_seal_verifier",
+      "id": "istar_holonomy_seal_callable",
+      "kind": "python_callable",
+      "path": "istar-subos/python/holonomy_seal_library.py",
+      "pythonpath": [
+        "istar-subos/python",
+        "istar-subos/spec"
+      ],
+      "sha256": "f255a0ef7f32ca91670602a072bbc9e102855e573faee1f7f6e2b3c50a29fb1a"
+    },
+    {
+      "entrypoint": [
+        "{python}",
+        "{artifact_path}"
+      ],
+      "id": "istar_holonomy_seal_cli",
+      "kind": "cli_command",
+      "path": "istar-subos/python/holonomy_seal_library.py",
+      "pythonpath": [
+        "istar-subos/python",
+        "istar-subos/spec"
+      ],
+      "sha256": "f255a0ef7f32ca91670602a072bbc9e102855e573faee1f7f6e2b3c50a29fb1a"
+    },
+    {
+      "id": "istar_canonical_tables",
+      "kind": "data_artifact",
+      "path": "istar-subos/spec/istar_tables.json",
+      "sha256": "0b0744d38e5614e19418c3725f9e60a67cc1eda07df45578b59eefab6ceb47d7"
+    }
+  ],
+  "identity": "istar.holonomy-seal-verifier",
+  "input_contract": {
+    "properties": {
+      "expected_holonomy_hex": {
+        "max_length": 16,
+        "min_length": 16,
+        "type": "string"
+      },
+      "run_adversarial_audit": {
+        "type": "boolean"
+      },
+      "steps": {
+        "items": {
+          "properties": {
+            "op": {
+              "min": 0,
+              "type": "integer"
+            },
+            "param": {
+              "type": "integer"
+            },
+            "step_tag": {
+              "min": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "op"
+          ],
+          "type": "object"
+        },
+        "min_items": 1,
+        "type": "array"
+      }
+    },
+    "required": [
+      "steps"
+    ],
+    "schema": "vl.contract.v1",
+    "type": "object"
+  },
+  "intention": {
+    "domain": "non-abelian-holonomy-sealing",
+    "goal": "Seal ordered transformation chains with canonical (2I)^8 non-Abelian holonomy commutators (istar8_2i_u64), prove exact rollback, and fail-closed detect all step permutations, replays, drops, and tampers.",
+    "operations": [
+      "seal_holonomy_chain",
+      "verify_holonomy_order",
+      "detect_step_reordering"
+    ],
+    "tags": [
+      "istar",
+      "2i",
+      "holonomy",
+      "commutator",
+      "non-abelian",
+      "zero-float",
+      "istar8_2i_u64"
+    ]
+  },
+  "invariants": [
+    {
+      "description": "Strictly zero floating-point tokens",
+      "field": "contains_float",
+      "id": "inv.zero_float",
+      "op": "eq",
+      "value": false
+    },
+    {
+      "description": "Pinned to canonical 128x128 I* Cayley table SHA-256",
+      "field": "table_sha256",
+      "id": "inv.canonical_table",
+      "op": "eq",
+      "value": "90e3d2062e8bed34f9b32c707e441c18a86d996e246a71238041dc9095a8183f"
+    },
+    {
+      "description": "Canonical istar8_2i_u64 wire schema tag",
+      "field": "seal_tag",
+      "id": "inv.seal_tag",
+      "op": "eq",
+      "value": "istar8_2i_u64"
+    },
+    {
+      "description": "Exact zero-copy rollback to identity 0x0000000000000000",
+      "field": "rollback_exact_identity",
+      "id": "inv.rollback",
+      "op": "eq",
+      "value": true
+    },
+    {
+      "description": "All tested permutations, replays, drops, and tampers detected",
+      "field": "all_adversarial_attacks_detected",
+      "id": "inv.adversarial",
+      "op": "eq",
+      "value": true
+    },
+    {
+      "description": "Signed SHA-256 receipt digest",
+      "field": "receipt_sha256",
+      "id": "inv.receipt_sha256",
+      "op": "sha256_hex"
+    }
+  ],
+  "output_contract": {
+    "properties": {
+      "all_adversarial_attacks_detected": {
+        "type": "boolean"
+      },
+      "contains_float": {
+        "type": "boolean"
+      },
+      "drops_detected": {
+        "min": 0,
+        "type": "integer"
+      },
+      "holonomy_hex": {
+        "max_length": 16,
+        "min_length": 16,
+        "type": "string"
+      },
+      "matched": {
+        "type": "boolean"
+      },
+      "permutations_detected": {
+        "min": 0,
+        "type": "integer"
+      },
+      "permutations_tested": {
+        "min": 0,
+        "type": "integer"
+      },
+      "receipt_sha256": {
+        "max_length": 64,
+        "min_length": 64,
+        "type": "string"
+      },
+      "replays_detected": {
+        "min": 0,
+        "type": "integer"
+      },
+      "rollback_exact_identity": {
+        "type": "boolean"
+      },
+      "schema": {
+        "type": "string"
+      },
+      "seal_tag": {
+        "type": "string"
+      },
+      "status": {
+        "enum": [
+          "verified",
+          "refused"
+        ],
+        "type": "string"
+      },
+      "step_count": {
+        "min": 1,
+        "type": "integer"
+      },
+      "table_sha256": {
+        "max_length": 64,
+        "min_length": 64,
+        "type": "string"
+      },
+      "tamper_detected": {
+        "type": "boolean"
+      },
+      "trap_code": {
+        "min": 0,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "schema",
+      "contains_float",
+      "status",
+      "seal_tag",
+      "table_sha256",
+      "step_count",
+      "holonomy_hex",
+      "rollback_exact_identity",
+      "matched",
+      "trap_code",
+      "permutations_tested",
+      "permutations_detected",
+      "replays_detected",
+      "drops_detected",
+      "tamper_detected",
+      "all_adversarial_attacks_detected",
+      "receipt_sha256"
+    ],
+    "schema": "vl.contract.v1",
+    "type": "object"
+  },
+  "provenance": {
+    "author": "Kier73 <kier73research@gmail.com>",
+    "created_at": "2026-12-29T16:15:00Z",
+    "digest_algorithm": "sha256",
+    "envelope_sha256": "65445ae9d5facb74c730fed15a3fd515bda73624abcc57b904eefd41294def5b",
+    "source_repository": "I_star"
+  },
+  "resource_requirements": {
+    "deterministic": true,
+    "max_memory_bytes": 67108864,
+    "max_wall_seconds": 20,
+    "network_policy": "none"
+  },
+  "schema": "vl.capability-envelope.v1",
+  "source_repository": "I_star",
+  "source_revision": "bc0a36ff8c8a7431081fdb61ab064a4e4853551f",
+  "verification_evidence": {
+    "failed_count": 0,
+    "passed": true,
+    "protocol": "Canonical (2I)^8 commutator seal + 23/23 permutation & replay/drop/tamper detection suite",
+    "status": "verified",
+    "suite": "tests/test_holonomy_seal_library.py"
+  },
+  "version": "1.0.0"
+}
