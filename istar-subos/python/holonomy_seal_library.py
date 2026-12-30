@@ -254,11 +254,104 @@ def audit_adversarial_permutations_and_replays(steps: Sequence[Mapping[str, Any]
     }
 
 
+def _validate_belnap_receipt_sidecar(
+    payload: Mapping[str, Any],
+    steps: Sequence[Mapping[str, Any]],
+) -> dict[str, Any]:
+    """Validate the VGI Belnap-4 sidecar and its exact binding into I_Star steps."""
+    sidecar_keys = {
+        "receipt_sha256",
+        "belnap_status",
+        "supports",
+        "refutes",
+        "quarantined_peers",
+        "stalled_neither_peers",
+        "metric_decimal_lexemes",
+    }
+    if not any(key in payload for key in sidecar_keys):
+        return {
+            "source_receipt_sha256": "",
+            "belnap_status": "UNSPECIFIED",
+            "supports": False,
+            "refutes": False,
+            "quarantined_peers": [],
+            "stalled_neither_peers": [],
+            "metric_decimal_lexemes": {},
+        }
+    if not sidecar_keys.issubset(payload):
+        raise ValueError("Belnap receipt sidecar is incomplete")
+
+    receipt_sha256 = payload["receipt_sha256"]
+    if (
+        not isinstance(receipt_sha256, str)
+        or len(receipt_sha256) != 64
+        or any(ch not in "0123456789abcdef" for ch in receipt_sha256.lower())
+    ):
+        raise ValueError("Belnap source receipt digest must be SHA-256 hex")
+    status = payload["belnap_status"]
+    supports = payload["supports"]
+    refutes = payload["refutes"]
+    if status not in {"TRUE", "FALSE", "NEITHER", "CONFLICT"}:
+        raise ValueError("Belnap status is not one of the four evidence states")
+    if type(supports) is not bool or type(refutes) is not bool:
+        raise ValueError("Belnap support and refutation flags must be booleans")
+    expected_status = (
+        "CONFLICT" if supports and refutes
+        else "TRUE" if supports
+        else "FALSE" if refutes
+        else "NEITHER"
+    )
+    if status != expected_status:
+        raise ValueError("Belnap status disagrees with support/refutation evidence")
+
+    quarantined = payload["quarantined_peers"]
+    stalled = payload["stalled_neither_peers"]
+    metrics = payload["metric_decimal_lexemes"]
+    if not isinstance(quarantined, list) or not all(isinstance(x, str) for x in quarantined):
+        raise ValueError("quarantined_peers must be a list of strings")
+    if not isinstance(stalled, list) or not all(isinstance(x, str) for x in stalled):
+        raise ValueError("stalled_neither_peers must be a list of strings")
+    if not isinstance(metrics, Mapping) or any(
+        not isinstance(key, str) or not isinstance(value, str)
+        for key, value in metrics.items()
+    ):
+        raise ValueError("metric_decimal_lexemes must map string paths to exact string tokens")
+
+    status_code = {"NEITHER": 0, "TRUE": 1, "FALSE": 2, "CONFLICT": 3}[status]
+    digest_lane = int(receipt_sha256[:8], 16)
+    expected_steps = [
+        {"op": 0, "param": digest_lane & 0x7FFFFFFF, "step_tag": int(supports)},
+        {"op": 1, "param": (digest_lane ^ 1) & 0x7FFFFFFF, "step_tag": int(refutes)},
+        {"op": 2, "param": (digest_lane ^ status_code) & 0x7FFFFFFF, "step_tag": status_code},
+        {"op": 3, "param": (digest_lane ^ len(stalled)) & 0x7FFFFFFF, "step_tag": len(stalled)},
+    ]
+    if len(steps) != len(expected_steps):
+        raise ValueError("Belnap sidecar must bind exactly four I_Star holonomy steps")
+    for index, expected in enumerate(expected_steps):
+        actual = steps[index]
+        if not isinstance(actual, Mapping):
+            raise ValueError("Belnap-bound holonomy steps must be mappings")
+        for field, expected_value in expected.items():
+            if type(actual.get(field)) is not int or actual[field] != expected_value:
+                raise ValueError(f"Belnap sidecar does not bind holonomy step {index} field {field}")
+
+    return {
+        "source_receipt_sha256": receipt_sha256.lower(),
+        "belnap_status": status,
+        "supports": supports,
+        "refutes": refutes,
+        "quarantined_peers": sorted(quarantined),
+        "stalled_neither_peers": sorted(stalled),
+        "metric_decimal_lexemes": dict(metrics),
+    }
+
+
 def run_istar_holonomy_seal_verifier(payload: Mapping[str, Any]) -> dict[str, Any]:
     """`vl.capability-envelope.v1` entrypoint for `istar.holonomy-seal-verifier`."""
     steps = list(payload["steps"])
     expected_hex = payload.get("expected_holonomy_hex")
     run_adv = bool(payload.get("run_adversarial_audit", True))
+    belnap_sidecar = _validate_belnap_receipt_sidecar(payload, steps)
 
     sealed = seal_transformation_chain(steps)
     verification = (
@@ -302,6 +395,7 @@ def run_istar_holonomy_seal_verifier(payload: Mapping[str, Any]) -> dict[str, An
             "drops_detected": adversarial["drops_detected"],
             "tamper_detected": adversarial["tamper_detected"],
             "all_adversarial_attacks_detected": adversarial["all_adversarial_attacks_detected"],
+            **belnap_sidecar,
         }
     )
     return rec

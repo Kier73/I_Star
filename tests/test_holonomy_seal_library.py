@@ -61,6 +61,71 @@ class TestIStarHolonomySealLibrary(unittest.TestCase):
         self.assertTrue(res["tamper_detected"])
         self.assertTrue(res["all_adversarial_attacks_detected"])
 
+    def test_vgi_belnap_receipt_sidecar_is_bound_and_signed(self):
+        receipt_sha256 = "a" * 64
+        digest_lane = int(receipt_sha256[:8], 16)
+        status = "CONFLICT"
+        status_code = 3
+        supports = True
+        refutes = True
+        stalled = ["peer-z"]
+        steps = [
+            {"op": 0, "param": digest_lane & 0x7FFFFFFF, "step_tag": int(supports)},
+            {"op": 1, "param": (digest_lane ^ 1) & 0x7FFFFFFF, "step_tag": int(refutes)},
+            {"op": 2, "param": (digest_lane ^ status_code) & 0x7FFFFFFF, "step_tag": status_code},
+            {"op": 3, "param": (digest_lane ^ len(stalled)) & 0x7FFFFFFF, "step_tag": len(stalled)},
+        ]
+        payload = {
+            "steps": steps,
+            "run_adversarial_audit": True,
+            "receipt_sha256": receipt_sha256,
+            "belnap_status": status,
+            "supports": supports,
+            "refutes": refutes,
+            "quarantined_peers": ["peer-x"],
+            "stalled_neither_peers": stalled,
+            "metric_decimal_lexemes": {
+                "$.observation_ratio": "0.625",
+                "$.total_elapsed_ms": "12.750",
+            },
+        }
+        result = hsl.run_istar_holonomy_seal_verifier(payload)
+        self.assertEqual(result["status"], "verified")
+        self.assertEqual(result["source_receipt_sha256"], receipt_sha256)
+        self.assertEqual(result["belnap_status"], status)
+        self.assertTrue(result["supports"])
+        self.assertTrue(result["refutes"])
+        self.assertEqual(result["stalled_neither_peers"], stalled)
+        self.assertEqual(result["metric_decimal_lexemes"]["$.total_elapsed_ms"], "12.750")
+        self.assertEqual(len(result["receipt_sha256"]), 64)
+        self.assertFalse(receipt_utils.contains_float(result))
+
+    def test_vgi_belnap_sidecar_rejects_digest_or_state_tampering(self):
+        receipt_sha256 = "a" * 64
+        digest_lane = int(receipt_sha256[:8], 16)
+        steps = [
+            {"op": 0, "param": digest_lane & 0x7FFFFFFF, "step_tag": 1},
+            {"op": 1, "param": (digest_lane ^ 1) & 0x7FFFFFFF, "step_tag": 1},
+            {"op": 2, "param": (digest_lane ^ 3) & 0x7FFFFFFF, "step_tag": 3},
+            {"op": 3, "param": digest_lane & 0x7FFFFFFF, "step_tag": 0},
+        ]
+        payload = {
+            "steps": steps,
+            "receipt_sha256": receipt_sha256,
+            "belnap_status": "CONFLICT",
+            "supports": True,
+            "refutes": True,
+            "quarantined_peers": ["peer-x"],
+            "stalled_neither_peers": [],
+            "metric_decimal_lexemes": {"$.ratio": "0.5"},
+        }
+        bad_digest = dict(payload, receipt_sha256="c" * 64)
+        with self.assertRaisesRegex(ValueError, "does not bind"):
+            hsl.run_istar_holonomy_seal_verifier(bad_digest)
+        bad_state = dict(payload, belnap_status="TRUE")
+        with self.assertRaisesRegex(ValueError, "disagrees"):
+            hsl.run_istar_holonomy_seal_verifier(bad_state)
+
     def test_wrong_expected_holonomy_trips_trap_122_fail_closed(self):
         steps = [
             {"op": 1, "param": 0, "step_tag": 1001},

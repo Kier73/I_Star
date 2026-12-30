@@ -3,9 +3,9 @@
   "file_count": 145,
   "files": [
     {
-      "bytes": 122,
+      "bytes": 166,
       "path": ".gitattributes",
-      "sha256": "2be89f32c6e72799f923ecac3ca7128d11a555ba90a80e72e8190f4dbde1785c"
+      "sha256": "f8e0cd1c0c1c079f60b8bd103e94cda9029de9eea0e39763a707ccac8f6ec966"
     },
     {
       "bytes": 655,
@@ -732,5 +732,5 @@
   "max_file_bytes": 1871114,
   "repo": "Kier73/I_Star",
   "schema": "vld.repo-manifest.v1",
-  "total_bytes": 8105891
+  "total_bytes": 8105935
 }

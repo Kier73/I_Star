@@ -5,3 +5,5 @@
 *.docx binary
 *.mem text eol=lf
 *.hex text eol=lf
+
+capabilities/*.capability.json text eol=lf
