@@ -365,7 +365,7 @@
     "created_at": "2026-12-30T04:00:36.402Z",
     "created_by": "Kier73 capability mesh",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "ce3b04a21e97cd5f549fa9acdb0c24e74448f1066c10b7a0deed3ad3e664965f",
+    "envelope_sha256": "89030161fe2cc92befaad901ad76e00137193a47f0dc506b5ad4cfe1371ad2b1",
     "lineage_kind": "composed_emergent",
     "parent_capabilities": [
       {
