@@ -51,7 +51,8 @@
       "kind": "data_artifact",
       "path": "istar-subos/spec/istar_tables.json",
       "sha256": "0b0744d38e5614e19418c3725f9e60a67cc1eda07df45578b59eefab6ceb47d7",
-      "size_bytes": 57061
+      "size_bytes": 57061,
+      "entrypoint": "istar-subos/spec/istar_tables.json"
     }
   ],
   "identity": "istar.holonomy-seal-verifier",
