@@ -6,9 +6,18 @@
       "linux",
       "darwin"
     ],
-    "python": ">=3.11"
+    "protocol_version": "vl.capability-envelope.v1",
+    "python": ">=3.11,<3.14",
+    "python_min": "3.11",
+    "zero_float_wire": true
   },
-  "dependencies": [],
+  "dependencies": [
+    {
+      "identity": "vgi.belnap4-proof-ground",
+      "optional": false,
+      "version_constraint": ">=1.0.0,<2.0.0"
+    }
+  ],
   "executable_artifacts": [
     {
       "entrypoint": "holonomy_seal_library:run_istar_holonomy_seal_verifier",
@@ -19,7 +28,8 @@
         "istar-subos/python",
         "istar-subos/spec"
       ],
-      "sha256": "f255a0ef7f32ca91670602a072bbc9e102855e573faee1f7f6e2b3c50a29fb1a"
+      "sha256": "11c26680688803349c20f666f8ff7a15702b2e47f7b5bf2df9d4a5fae8f26760",
+      "size_bytes": 16510
     },
     {
       "entrypoint": [
@@ -33,25 +43,73 @@
         "istar-subos/python",
         "istar-subos/spec"
       ],
-      "sha256": "f255a0ef7f32ca91670602a072bbc9e102855e573faee1f7f6e2b3c50a29fb1a"
+      "sha256": "11c26680688803349c20f666f8ff7a15702b2e47f7b5bf2df9d4a5fae8f26760",
+      "size_bytes": 16510
     },
     {
       "id": "istar_canonical_tables",
       "kind": "data_artifact",
       "path": "istar-subos/spec/istar_tables.json",
-      "sha256": "0b0744d38e5614e19418c3725f9e60a67cc1eda07df45578b59eefab6ceb47d7"
+      "sha256": "0b0744d38e5614e19418c3725f9e60a67cc1eda07df45578b59eefab6ceb47d7",
+      "size_bytes": 57061
     }
   ],
   "identity": "istar.holonomy-seal-verifier",
   "input_contract": {
+    "additional_properties": false,
+    "field_types": {
+      "belnap_status": "str",
+      "expected_holonomy_hex": "str",
+      "metric_decimal_lexemes": "dict",
+      "quarantined_peers": "list",
+      "receipt_sha256": "str",
+      "refutes": "bool",
+      "run_adversarial_audit": "bool",
+      "stalled_neither_peers": "list",
+      "steps": "list",
+      "supports": "bool"
+    },
+    "media_type": "application/json",
     "properties": {
+      "belnap_status": {
+        "enum": [
+          "TRUE",
+          "FALSE",
+          "NEITHER",
+          "CONFLICT"
+        ],
+        "type": "string"
+      },
       "expected_holonomy_hex": {
         "max_length": 16,
         "min_length": 16,
         "type": "string"
       },
+      "metric_decimal_lexemes": {
+        "type": "object"
+      },
+      "quarantined_peers": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "receipt_sha256": {
+        "max_length": 64,
+        "min_length": 64,
+        "type": "string"
+      },
+      "refutes": {
+        "type": "boolean"
+      },
       "run_adversarial_audit": {
         "type": "boolean"
+      },
+      "stalled_neither_peers": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
       },
       "steps": {
         "items": {
@@ -69,16 +127,29 @@
             }
           },
           "required": [
-            "op"
+            "op",
+            "param",
+            "step_tag"
           ],
           "type": "object"
         },
         "min_items": 1,
         "type": "array"
+      },
+      "supports": {
+        "type": "boolean"
       }
     },
     "required": [
       "steps"
+    ],
+    "required_fields": [
+      "steps"
+    ],
+    "required_invariants": [
+      "zero_float",
+      "bounded",
+      "content_addressed"
     ],
     "schema": "vl.contract.v1",
     "type": "object"
@@ -145,9 +216,54 @@
     }
   ],
   "output_contract": {
+    "additional_properties": false,
+    "field_types": {
+      "all_adversarial_attacks_detected": "bool",
+      "belnap_status": "str",
+      "contains_float": "bool",
+      "drops_detected": "int",
+      "holonomy_hex": "str",
+      "matched": "bool",
+      "metric_decimal_lexemes": "dict",
+      "permutations_detected": "int",
+      "permutations_tested": "int",
+      "quarantined_peers": "list",
+      "receipt_sha256": "str",
+      "refutes": "bool",
+      "replays_detected": "int",
+      "rollback_exact_identity": "bool",
+      "schema": "str",
+      "seal_tag": "str",
+      "source_receipt_sha256": "str",
+      "stalled_neither_peers": "list",
+      "status": "str",
+      "step_count": "int",
+      "supports": "bool",
+      "table_sha256": "str",
+      "tamper_detected": "bool",
+      "trap_code": "int"
+    },
+    "guaranteed_invariants": [
+      "zero_float",
+      "deterministic",
+      "content_addressed",
+      "fail_closed",
+      "tamper_evident"
+    ],
+    "media_type": "application/json",
     "properties": {
       "all_adversarial_attacks_detected": {
         "type": "boolean"
+      },
+      "belnap_status": {
+        "enum": [
+          "UNSPECIFIED",
+          "TRUE",
+          "FALSE",
+          "NEITHER",
+          "CONFLICT"
+        ],
+        "type": "string"
       },
       "contains_float": {
         "type": "boolean"
@@ -164,6 +280,9 @@
       "matched": {
         "type": "boolean"
       },
+      "metric_decimal_lexemes": {
+        "type": "object"
+      },
       "permutations_detected": {
         "min": 0,
         "type": "integer"
@@ -172,10 +291,19 @@
         "min": 0,
         "type": "integer"
       },
+      "quarantined_peers": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
       "receipt_sha256": {
         "max_length": 64,
         "min_length": 64,
         "type": "string"
+      },
+      "refutes": {
+        "type": "boolean"
       },
       "replays_detected": {
         "min": 0,
@@ -190,6 +318,17 @@
       "seal_tag": {
         "type": "string"
       },
+      "source_receipt_sha256": {
+        "max_length": 64,
+        "min_length": 0,
+        "type": "string"
+      },
+      "stalled_neither_peers": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
       "status": {
         "enum": [
           "verified",
@@ -200,6 +339,9 @@
       "step_count": {
         "min": 1,
         "type": "integer"
+      },
+      "supports": {
+        "type": "boolean"
       },
       "table_sha256": {
         "max_length": 64,
@@ -214,6 +356,32 @@
         "type": "integer"
       }
     },
+    "provided_fields": [
+      "schema",
+      "contains_float",
+      "status",
+      "seal_tag",
+      "table_sha256",
+      "step_count",
+      "holonomy_hex",
+      "rollback_exact_identity",
+      "matched",
+      "trap_code",
+      "permutations_tested",
+      "permutations_detected",
+      "replays_detected",
+      "drops_detected",
+      "tamper_detected",
+      "all_adversarial_attacks_detected",
+      "receipt_sha256",
+      "source_receipt_sha256",
+      "belnap_status",
+      "supports",
+      "refutes",
+      "quarantined_peers",
+      "stalled_neither_peers",
+      "metric_decimal_lexemes"
+    ],
     "required": [
       "schema",
       "contains_float",
@@ -231,33 +399,75 @@
       "drops_detected",
       "tamper_detected",
       "all_adversarial_attacks_detected",
-      "receipt_sha256"
+      "receipt_sha256",
+      "source_receipt_sha256",
+      "belnap_status",
+      "supports",
+      "refutes",
+      "quarantined_peers",
+      "stalled_neither_peers",
+      "metric_decimal_lexemes"
     ],
     "schema": "vl.contract.v1",
     "type": "object"
   },
   "provenance": {
-    "author": "Kier73 <kier73research@gmail.com>",
-    "created_at": "2026-12-29T16:15:00Z",
+    "author": "Kier73",
+    "created_at": "2026-12-30T04:00:36.402Z",
+    "created_by": "Kier73 capability mesh",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "65445ae9d5facb74c730fed15a3fd515bda73624abcc57b904eefd41294def5b",
-    "source_repository": "I_star"
+    "envelope_sha256": "abc0a7c83e1a4e4f060b6fc7786c988cc5db290c1429637abad6b202dd78c23b",
+    "lineage_kind": "atomic_peer",
+    "parent_capabilities": [
+      "vgi.belnap4-proof-ground"
+    ],
+    "producer": "Kier73/I_Star",
+    "source_repository": "Kier73/I_Star",
+    "source_revision": "e185d9cb7b3887f69837f2d75e6d271f315e01be",
+    "supersedes": null
   },
   "resource_requirements": {
     "deterministic": true,
+    "external_packages": [],
+    "max_bytes_transferred": 1048576,
     "max_memory_bytes": 67108864,
+    "max_memory_mb": 64,
+    "max_time_ms": 20000,
     "max_wall_seconds": 20,
-    "network_policy": "none"
+    "network_policy": "none",
+    "network_required": false,
+    "requires_gpu": false,
+    "requires_native_rust": false
   },
   "schema": "vl.capability-envelope.v1",
-  "source_repository": "I_star",
-  "source_revision": "bc0a36ff8c8a7431081fdb61ab064a4e4853551f",
+  "source_repository": "Kier73/I_Star",
+  "source_revision": "e185d9cb7b3887f69837f2d75e6d271f315e01be",
   "verification_evidence": {
+    "checks_passed": 6,
+    "evidence_digest": "4bddfccbe59e432e60f3d7af584f017c583102c8968b52acfdad5b44dd8a93ad",
+    "evidence_record": {
+      "artifact_path": "istar-subos/python/holonomy_seal_library.py",
+      "artifact_sha256": "11c26680688803349c20f666f8ff7a15702b2e47f7b5bf2df9d4a5fae8f26760",
+      "canonical_table_sha256": "0b0744d38e5614e19418c3725f9e60a67cc1eda07df45578b59eefab6ceb47d7",
+      "repository": "Kier73/I_Star",
+      "source_revision": "e185d9cb7b3887f69837f2d75e6d271f315e01be",
+      "test_suite": "tests/test_holonomy_seal_library.py",
+      "test_suite_sha256": "d781f06a02f05ac7db56801aa4bd0d2ea4562812845036872bbb55f6274ee758",
+      "verification_source": "unittest conformance, adversarial and VGI bridge tests"
+    },
+    "evidence_sha256": "4bddfccbe59e432e60f3d7af584f017c583102c8968b52acfdad5b44dd8a93ad",
     "failed_count": 0,
     "passed": true,
     "protocol": "Canonical (2I)^8 commutator seal + 23/23 permutation & replay/drop/tamper detection suite",
-    "status": "verified",
-    "suite": "tests/test_holonomy_seal_library.py"
+    "status": "VERIFIED",
+    "suite": "tests/test_holonomy_seal_library.py",
+    "test_vectors": [
+      "tests/test_holonomy_seal_library.py",
+      "23/23 permutation/replay/drop/tamper detection",
+      "Belnap TRUE/FALSE/NEITHER/CONFLICT binding",
+      "decimal lexeme preservation"
+    ],
+    "verifier": "unittest conformance + 23/23 adversarial permutation/replay/drop/tamper checks + VGI Belnap bridge"
   },
   "version": "1.0.0"
 }
