@@ -154,66 +154,14 @@
     "schema": "vl.contract.v1",
     "type": "object"
   },
-  "intention": {
-    "domain": "non-abelian-holonomy-sealing",
-    "goal": "Seal ordered transformation chains with canonical (2I)^8 non-Abelian holonomy commutators (istar8_2i_u64), prove exact rollback, and fail-closed detect all step permutations, replays, drops, and tampers.",
-    "operations": [
-      "seal_holonomy_chain",
-      "verify_holonomy_order",
-      "detect_step_reordering"
-    ],
-    "tags": [
-      "istar",
-      "2i",
-      "holonomy",
-      "commutator",
-      "non-abelian",
-      "zero-float",
-      "istar8_2i_u64"
-    ]
-  },
+  "intention": "Verify and sign I-Star (2I)^8 holonomy seals for typed transformation chains, including Belnap-4 receipt sidecars and exact decimal-lexeme provenance.",
   "invariants": [
-    {
-      "description": "Strictly zero floating-point tokens",
-      "field": "contains_float",
-      "id": "inv.zero_float",
-      "op": "eq",
-      "value": false
-    },
-    {
-      "description": "Pinned to canonical 128x128 I* Cayley table SHA-256",
-      "field": "table_sha256",
-      "id": "inv.canonical_table",
-      "op": "eq",
-      "value": "90e3d2062e8bed34f9b32c707e441c18a86d996e246a71238041dc9095a8183f"
-    },
-    {
-      "description": "Canonical istar8_2i_u64 wire schema tag",
-      "field": "seal_tag",
-      "id": "inv.seal_tag",
-      "op": "eq",
-      "value": "istar8_2i_u64"
-    },
-    {
-      "description": "Exact zero-copy rollback to identity 0x0000000000000000",
-      "field": "rollback_exact_identity",
-      "id": "inv.rollback",
-      "op": "eq",
-      "value": true
-    },
-    {
-      "description": "All tested permutations, replays, drops, and tampers detected",
-      "field": "all_adversarial_attacks_detected",
-      "id": "inv.adversarial",
-      "op": "eq",
-      "value": true
-    },
-    {
-      "description": "Signed SHA-256 receipt digest",
-      "field": "receipt_sha256",
-      "id": "inv.receipt_sha256",
-      "op": "sha256_hex"
-    }
+    "zero_float",
+    "deterministic",
+    "bounded",
+    "content_addressed",
+    "tamper_evident",
+    "rollback_exact"
   ],
   "output_contract": {
     "additional_properties": false,
@@ -416,10 +364,16 @@
     "created_at": "2026-12-30T04:00:36.402Z",
     "created_by": "Kier73 capability mesh",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "abc0a7c83e1a4e4f060b6fc7786c988cc5db290c1429637abad6b202dd78c23b",
-    "lineage_kind": "atomic_peer",
+    "envelope_sha256": "ce3b04a21e97cd5f549fa9acdb0c24e74448f1066c10b7a0deed3ad3e664965f",
+    "lineage_kind": "composed_emergent",
     "parent_capabilities": [
-      "vgi.belnap4-proof-ground"
+      {
+        "envelope_sha256": "cb8b5c13b9cdb5bcfcc298df93c90858034d48dd9bb65086fe68ab52b813bd47",
+        "identity": "vgi.belnap4-proof-ground",
+        "source_repository": "Kier73/Virtual-Ground-Interpreter",
+        "source_revision": "97474683dc86c75be0c73b9e1a9e521b03ef8619",
+        "version": "1.0.0"
+      }
     ],
     "producer": "Kier73/I_Star",
     "source_repository": "Kier73/I_Star",
